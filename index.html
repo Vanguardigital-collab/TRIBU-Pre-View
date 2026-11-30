@@ -1,3870 +1,1590 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arq. Tribu Estudio &amp; Tribu Mobiliario | Arquitectura y Alta Ebanistería — Honduras</title>
-  <meta name="description" content="Arquitectura de autor y alta ebanistería concebidas como una sola disciplina en Honduras. Dirección: Arq. Jorge Zelaya y Crista Corrales." />
+  <title>ARQ. TRIBU ESTUDIO & TRIBU | Arquitectura, Construcción y Mobiliario de Autor</title>
+  <meta name="description" content="Más de 10 años proyectando arquitectura contemporánea, construcción integral y mobiliario artesanal en madera sólida en Tegucigalpa, Copán y Choluteca." />
 
-  <!-- Trío Tipográfico Original v1: Serif Editorial Fina + Monoespaciada Tipo Factura + Sans Ultraligera -->
+  <!-- Tipografía Editorial Europea: Cormorant Garamond + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap" rel="stylesheet" />
-
-  <!-- Detector Temprano de Extensiones (Captura errores ANTES de que termine de cargar el DOM — compatible Windows & GitHub Linux) -->
-  <script>
-    (function () {
-      const EXT_LIST = [
-        '.jpg', '.jpeg', '.png', '.webp', '.jfif', '.avif',
-        '.JPG', '.JPEG', '.PNG', '.WEBP', '.JFIF', '.AVIF'
-      ];
-
-      function retryImage(img) {
-        if (!img || img.tagName !== 'IMG') return;
-        const rawSrc = img.getAttribute('src') || '';
-        if (!rawSrc || rawSrc.startsWith('data:')) return;
-
-        if (!img.dataset.origSrc) {
-          img.dataset.origSrc = rawSrc;
-          const m = rawSrc.match(/\.(jpg|jpeg|png|webp|jfif|avif)$/i);
-          img.dataset.origExt = m ? m[0] : '';
-          img.dataset.basePath = rawSrc.replace(/\.(jpg|jpeg|png|webp|jfif|avif)$/i, '');
-          img.dataset.tryIdx = '0';
-        }
-
-        const base = img.dataset.basePath;
-        const origExt = img.dataset.origExt;
-        const candidates = EXT_LIST.filter(ext => ext !== origExt);
-        const idx = parseInt(img.dataset.tryIdx || '0', 10);
-
-        if (idx < candidates.length) {
-          img.dataset.tryIdx = String(idx + 1);
-          img.src = base + candidates[idx];
-          return;
-        }
-
-        // Si ya probó todas las extensiones (minúsculas y mayúsculas), usar data-fallback si existe
-        const fb = img.dataset.fallback;
-        if (fb && !img.dataset.fbUsed) {
-          img.dataset.fbUsed = '1';
-          img.dataset.origSrc = fb;
-          const mFb = fb.match(/\.(jpg|jpeg|png|webp|jfif|avif)$/i);
-          img.dataset.origExt = mFb ? mFb[0] : '';
-          img.dataset.basePath = fb.replace(/\.(jpg|jpeg|png|webp|jfif|avif)$/i, '');
-          img.dataset.tryIdx = '0';
-          img.src = fb;
-        }
-      }
-
-      window.__retryImage = retryImage;
-
-      // Capture phase (true): atrapa TODOS los errores de <img> incluso si ocurren antes del script final
-      window.addEventListener('error', function (e) {
-        if (e.target && e.target.tagName === 'IMG') {
-          retryImage(e.target);
-        }
-      }, true);
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       1. SISTEMA CROMÁTICO Y TIPOGRÁFICO V1 BLINDADO (NEGRO + MÁRMOL CARRARA)
+       1. SISTEMA DE DISEÑO & PALETA (PIEDRA TRAVERTINO, NOGAL ESPRESSO Y LATÓN)
        ========================================================================== */
     :root {
-      --black: #0D0D0C;
-      --black-soft: #141412;
-      --espresso-hover: #1E1814;
-      --marble: #F8F7F4;
-      --marble-pure: #FDFCFA;
-      --marble-tone: #EFECE6;
-      --gold: #C4A265;
-      --gold-deep: #9A793E;
-      --ink-light: #F4F2EC;
-      --ink-light-muted: #A6A198;
-      --ink-dark: #151412;
-      --ink-dark-muted: #5C5953;
-      --line-light: rgba(244, 242, 236, 0.14);
-      --line-gold: rgba(196, 162, 101, 0.36);
-      --line-dark: rgba(21, 20, 18, 0.12);
-
-      --f-serif: 'Cormorant Garamond', Georgia, serif;
-      --f-mono: 'IBM Plex Mono', 'Courier New', monospace;
-      --f-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
-      --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --stone-bg: #F4EFE6;
+      --stone-alt: #EAE2D3;
+      --stone-card: #FAF7F2;
+      --stone-border: rgba(28, 25, 23, 0.12);
+      --espresso: #14110E;
+      --espresso-elevated: #1D1814;
+      --espresso-border: rgba(244, 239, 230, 0.14);
+      --walnut: #8E5F36;
+      --brass: #C6A464;
+      --brass-light: #D8BA80;
+      --ink: #1C1917;
+      --muted: #655D54;
+      --light-text: #F4EFE6;
+      --light-muted: rgba(244, 239, 230, 0.74);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html {
-      scroll-behavior: smooth;
-      background-color: var(--black);
-      color: var(--ink-light);
-      font-family: var(--f-sans);
-      font-weight: 300;
+      font-size: 16px;
+      background-color: var(--stone-bg);
+      color: var(--ink);
+      font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
     }
 
     body {
-      background-color: var(--black);
-      line-height: 1.74;
       overflow-x: hidden;
+      line-height: 1.65;
     }
 
-    body.modal-open { overflow: hidden; }
-    img, video { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
-
-    /* Tinte champán dorado sutil para logotipos sobre negro */
-    .logo-gold {
-      filter: brightness(0) invert(0.84) sepia(0.32) saturate(1.05) hue-rotate(4deg);
-      opacity: 0.92;
-      transition: opacity 0.4s var(--ease-out), transform 0.6s var(--ease-out);
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    /* ==========================================================================
-       2. PRELOADER Y TRANSICIÓN EDITORIAL VOGUE (CERO CORTINAS POWERPOINT)
-       ========================================================================== */
-    .veil-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--black);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.35rem;
-      transition: opacity 0.85s var(--ease-out), visibility 0.85s;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .veil-screen.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .veil-logos {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .veil-logos img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .veil-sep {
-      width: 1px;
-      height: 30px;
-      background: var(--line-gold);
-    }
-
-    .veil-label {
-      font-family: var(--f-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .veil-line {
-      width: 120px;
-      height: 1px;
-      background: rgba(196, 162, 101, 0.16);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .veil-line::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--gold);
-      transform-origin: left;
-      animation: veilProgress 0.85s var(--ease-out) forwards;
-    }
-
-    @keyframes veilProgress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
-    .route-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 9800;
-      background: var(--black);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.15rem;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.42s var(--ease-out), visibility 0.42s;
-    }
-
-    .route-veil.is-active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: all;
-    }
-
-    /* ==========================================================================
-       3. ANIMACIONES DE REVELACIÓN AL HACER SCROLL
-       ========================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(34px);
-      transition: opacity 0.95s var(--ease-out), transform 0.95s var(--ease-out);
-      will-change: opacity, transform;
-    }
-
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .d-1 { transition-delay: 0.1s; }
-    .d-2 { transition-delay: 0.2s; }
-    .d-3 { transition-delay: 0.3s; }
-
-    /* ==========================================================================
-       4. CABECERA TRANSPARENTE INTEGRADA (V1 EXACTA)
-       ========================================================================== */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 900;
-      padding: 1.55rem clamp(1.5rem, 4.5vw, 4rem);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: transparent;
-      border-bottom: 1px solid transparent;
-      transition: background-color 0.45s var(--ease-out), padding 0.45s var(--ease-out), border-color 0.45s;
-    }
-
-    .site-header.is-scrolled,
-    body.in-catalog .site-header {
-      background: rgba(13, 13, 12, 0.94);
-      backdrop-filter: blur(10px);
-      padding-top: 1.05rem;
-      padding-bottom: 1.05rem;
-      border-bottom-color: var(--line-light);
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 0.9rem;
-    }
-
-    .brand-word {
-      font-family: var(--f-serif);
-      font-size: 1.48rem;
-      font-weight: 400;
-      letter-spacing: 0.24em;
-      color: var(--ink-light);
-    }
-
-    .brand-sub {
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .nav-firma,
-    .nav-catalogo {
-      display: flex;
-      align-items: center;
-      gap: 2.15rem;
-    }
-
-    .nav-catalogo { display: none; }
-    body.in-catalog .nav-firma { display: none; }
-    body.in-catalog .nav-catalogo { display: flex; }
-
-    .nav-link {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      opacity: 0.84;
-      position: relative;
-      padding-bottom: 4px;
-      transition: color 0.3s, opacity 0.3s;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.4s var(--ease-out);
-    }
-
-    .nav-link:hover { opacity: 1; color: var(--gold); }
-    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-
-    .nav-box-btn {
-      font-family: var(--f-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 0.72rem 1.35rem;
-      border: 1px solid var(--line-gold);
-      color: var(--ink-light);
-      background: transparent;
-      transition: background-color 0.35s, border-color 0.35s, color 0.35s;
-    }
-
-    .nav-box-btn:hover {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: var(--black);
-    }
-
-    .mobile-toggle {
-      display: none;
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      padding: 0.5rem 0.9rem;
-      border: 1px solid var(--line-light);
-    }
-
-    /* ==========================================================================
-       5. UTILIDADES EDITORIALES Y CONTENEDOR
-       ========================================================================== */
     .container {
       width: 100%;
-      max-width: 1380px;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 0 clamp(1.5rem, 4.5vw, 4rem);
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem);
     }
 
-    .sec-marble {
-      background: var(--marble);
-      color: var(--ink-dark);
-      padding: clamp(5.5rem, 9vw, 8.75rem) 0;
+    /* Utilidades Tipográficas */
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
     }
 
-    .sec-black {
-      background: var(--black);
-      color: var(--ink-light);
-      padding: clamp(5.5rem, 9vw, 8.75rem) 0;
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.75;
     }
 
-    .view-panel { display: none; }
-    .view-panel.is-active { display: block; }
+    .eyebrow-dark {
+      color: var(--walnut);
+    }
 
-    .mono-kicker {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
+    .serif-title {
+      font-family: var(--serif);
       font-weight: 400;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      display: block;
-    }
-
-    .sec-marble .mono-kicker { color: var(--gold-deep); }
-
-    .mono-muted {
-      font-family: var(--f-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-      display: block;
-    }
-
-    .display-serif {
-      font-family: var(--f-serif);
-      font-size: clamp(2.55rem, 4.8vw, 4.25rem);
-      font-weight: 300;
       line-height: 1.07;
       letter-spacing: -0.015em;
     }
 
-    .display-serif em {
-      font-style: italic;
-      font-weight: 400;
+    /* Coreografía de Transiciones al Hacer Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.95s var(--ease-editorial), transform 0.95s var(--ease-editorial);
     }
 
-    .link-underline {
-      display: inline-flex;
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+
+    /* ==========================================================================
+       2. BARRA DE NAVEGACIÓN CORPORATIVA
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: background-color 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.1);
+      background: linear-gradient(180deg, rgba(20, 17, 14, 0.84) 0%, rgba(20, 17, 14, 0.28) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .navbar.scrolled {
+      background: rgba(20, 17, 14, 0.96);
+      padding: 0.85rem 0;
+      border-bottom-color: rgba(198, 164, 100, 0.24);
+    }
+
+    .nav-inner {
+      display: flex;
       align-items: center;
-      gap: 0.6rem;
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding-bottom: 6px;
-      position: relative;
-      transition: color 0.35s;
+      justify-content: space-between;
+      gap: 1.5rem;
     }
 
-    .link-underline::after {
-      content: '';
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-cluster img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(244, 239, 230, 0.26);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      position: relative;
+      padding: 0.35rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--light-text);
+    }
+
+    .nav-links a.active::after {
+      content: "";
       position: absolute;
       left: 0;
       bottom: 0;
       width: 100%;
       height: 1px;
-      background: var(--gold);
-      transform: scaleX(0.36);
-      transform-origin: left;
-      transition: transform 0.5s var(--ease-out);
+      background: var(--brass);
     }
 
-    .link-underline:hover { color: var(--gold); }
-    .sec-marble .link-underline:hover { color: var(--gold-deep); }
-    .link-underline:hover::after { transform: scaleX(1); }
-
-    /* ==========================================================================
-       6. SECCIÓN 00 · APERTURA DUAL (COMPOSICIÓN CENTRADA V1 + FÍSICA ELÁSTICA)
-       ========================================================================== */
-    .dual-hero {
-      position: relative;
-      height: 100vh;
-      min-height: 670px;
-      display: flex;
-      background: var(--black);
-      overflow: hidden;
+    .nav-pill {
+      padding: 0.65rem 1.25rem !important;
+      border: 1px solid rgba(198, 164, 100, 0.55);
+      color: var(--brass) !important;
+      transition: all 0.35s ease !important;
     }
 
-    .dual-pane {
-      position: relative;
-      flex: 1;
-      height: 100%;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      text-align: center;
-      padding: 6.5rem clamp(1.5rem, 3.5vw, 3rem) clamp(3rem, 6vh, 4.75rem);
-      transition: flex 0.95s var(--ease-out);
+    .nav-pill:hover {
+      background: var(--brass);
+      color: var(--espresso) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(244, 239, 230, 0.3);
+      color: var(--light-text);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
     }
 
-    .dual-hero:hover .dual-pane { flex: 0.84; }
-    .dual-hero .dual-pane:hover { flex: 1.16; }
-    .dual-pane + .dual-pane { border-left: 1px solid var(--line-light); }
+    /* ==========================================================================
+       3. PORTADA EDITORIAL (HERO DUAL)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--espresso);
+      color: var(--light-text);
+      padding: 8.5rem 0 5rem;
+      overflow: hidden;
+    }
 
-    .dual-bg {
+    .hero-bg {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      background-image:
+        linear-gradient(180deg, rgba(20, 17, 14, 0.56) 0%, rgba(20, 17, 14, 0.38) 42%, rgba(20, 17, 14, 0.95) 100%),
+        url('hero-residencia.jpg');
+      background-size: cover;
+      background-position: center;
       transform: scale(1.03);
-      filter: brightness(0.46) contrast(1.04) saturate(0.84);
-      transition: transform 1.35s var(--ease-out), filter 0.9s var(--ease-out);
+      animation: heroSlowZoom 20s ease-in-out infinite alternate;
+      z-index: 0;
     }
 
-    .dual-hero:hover .dual-pane .dual-bg {
-      filter: brightness(0.36) saturate(0.75);
+    @keyframes heroSlowZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.08); }
     }
 
-    .dual-hero .dual-pane:hover .dual-bg {
-      transform: scale(1.08);
-      filter: brightness(0.58) saturate(0.95);
-    }
-
-    .dual-veil {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(13, 13, 12, 0.54) 0%,
-        rgba(13, 13, 12, 0.28) 42%,
-        rgba(13, 13, 12, 0.84) 100%
-      );
-      pointer-events: none;
-    }
-
-    .dual-inner {
+    .hero-content {
       position: relative;
       z-index: 2;
-      max-width: 520px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      width: 100%;
     }
 
-    .dual-logo {
-      height: 76px;
+    .hero-logos {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-logos img {
+      height: 58px;
       width: auto;
       object-fit: contain;
-      margin: 1.25rem 0 1.35rem;
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,0.5));
     }
 
-    .dual-pane:hover .dual-logo {
-      opacity: 1;
+    .hero-logos .sep {
+      width: 1px;
+      height: 40px;
+      background: rgba(198, 164, 100, 0.42);
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 6vw, 5.35rem);
+      max-width: 15.5ch;
+      margin-bottom: 1.65rem;
+      color: var(--light-text);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--brass);
+    }
+
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: end;
+      padding-top: 2.25rem;
+      border-top: 1px solid rgba(244, 239, 230, 0.18);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.3vw, 1.14rem);
+      color: var(--light-muted);
+      max-width: 55ch;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    /* Botones Corporativos */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 1rem 1.85rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: all 0.38s var(--ease-editorial);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      color: var(--espresso);
+      border-color: var(--brass);
+    }
+
+    .btn-brass:hover {
+      background: var(--brass-light);
       transform: translateY(-2px);
     }
 
-    .dual-rule {
-      width: 34px;
-      height: 1px;
-      background: var(--gold);
-      margin-bottom: 1.55rem;
-      opacity: 0.85;
+    .btn-outline-light {
+      background: rgba(20, 17, 14, 0.48);
+      color: var(--light-text);
+      border-color: rgba(244, 239, 230, 0.36);
     }
 
-    .dual-title {
-      font-family: var(--f-serif);
-      font-size: clamp(2rem, 3.1vw, 3rem);
-      font-weight: 300;
-      line-height: 1.12;
-      color: var(--ink-light);
-      letter-spacing: 0.01em;
-    }
-
-    .dual-director {
-      margin-top: 0.75rem;
-      font-size: 0.84rem;
-      font-weight: 300;
-      color: var(--ink-light-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .dual-action {
-      margin-top: 2rem;
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      padding-bottom: 5px;
-      border-bottom: 1px solid transparent;
-      transition: color 0.35s, border-color 0.35s;
-    }
-
-    .dual-pane:hover .dual-action {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
+    .btn-outline-light:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+      transform: translateY(-2px);
     }
 
     /* ==========================================================================
-       7. SECCIÓN 01 · MANIFIESTO SOBRE BLANCO MÁRMOL + SPREAD LIAIGRE / UNIACKE
+       4. MANIFIESTO, MISIÓN Y VISIÓN (PIEDRA TRAVERTINO)
        ========================================================================== */
-    .manifesto-head {
-      display: grid;
-      grid-template-columns: 0.32fr 0.68fr;
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-      margin-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
+    .section-stone {
+      padding: clamp(4.75rem, 8.5vw, 7.75rem) 0;
+      background-color: var(--stone-bg);
+      color: var(--ink);
     }
 
-    .ledger-tag {
-      padding-top: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+    .manifesto-header {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+      margin-bottom: 4.25rem;
+    }
+
+    .manifesto-heading {
+      font-size: clamp(2.15rem, 4vw, 3.45rem);
+      margin-top: 1rem;
     }
 
     .manifesto-copy {
-      margin-top: 1.75rem;
-      max-width: 56ch;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      color: var(--ink-dark-muted);
-    }
-
-    /* Composición Editorial Liaigre (collage parallax) + Rose Uniacke (ventana + tira material) */
-    .editorial-spread {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-      margin-bottom: clamp(4rem, 7vw, 6rem);
-    }
-
-    .liaigre-collage {
-      display: grid;
-      grid-template-columns: 0.64fr 0.36fr;
-      gap: 1.5rem;
-      align-items: end;
-    }
-
-    .collage-main {
-      overflow: hidden;
-      background: var(--marble-tone);
-      cursor: pointer;
-    }
-
-    .collage-main img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      transition: transform 1.2s var(--ease-out);
-    }
-
-    .collage-main:hover img { transform: scale(1.035); }
-
-    .collage-side {
+      color: var(--muted);
+      font-size: 1.02rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.25rem;
+      padding-top: 0.45rem;
     }
 
-    .collage-detail {
-      margin-left: -3.2rem;
-      z-index: 2;
-      position: relative;
-      background: var(--marble);
-      padding: 0.7rem 0 0 0.7rem;
-      cursor: pointer;
-    }
-
-    .collage-detail img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      transition: transform 1s var(--ease-out);
-    }
-
-    .collage-detail:hover img { transform: scale(1.03); }
-
-    .collage-caption {
-      font-family: var(--f-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-    }
-
-    .uniacke-col {
-      display: flex;
-      flex-direction: column;
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.75rem;
+      padding: 2.1rem 0;
+      border-top: 1px solid var(--stone-border);
+      border-bottom: 1px solid var(--stone-border);
+      margin-bottom: 4rem;
     }
 
-    .film-window {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
+    .metric-item strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 3.5vw, 3.1rem);
+      font-weight: 400;
+      color: var(--walnut);
+      line-height: 1;
+      margin-bottom: 0.45rem;
+    }
+
+    .metric-item span {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .pillar-card {
+      background: var(--stone-alt);
+      padding: 2.5rem 2.15rem;
+      border: 1px solid var(--stone-border);
+      transition: transform 0.4s var(--ease-editorial), border-color 0.4s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--walnut);
+    }
+
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--walnut);
+      margin-bottom: 0.9rem;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       5. DOS DIVISIONES 50/50 (NOGAL ESPRESSO ATMOSFÉRICO)
+       ========================================================================== */
+    .section-espresso {
+      padding: clamp(4.75rem, 8.5vw, 7.75rem) 0;
+      background-color: var(--espresso);
+      color: var(--light-text);
+    }
+
+    .section-intro-center {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 4.25rem;
+    }
+
+    .section-intro-center .eyebrow::before {
+      display: none;
+    }
+
+    .section-intro-center h2 {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      margin: 0.85rem 0 1rem;
+    }
+
+    .section-intro-center p {
+      color: var(--light-muted);
+      font-size: 1rem;
+      font-weight: 300;
+    }
+
+    .divisions-split {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.35rem;
+    }
+
+    .division-card {
+      background: var(--espresso-elevated);
+      border: 1px solid var(--espresso-border);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-      background: var(--black);
+      transition: border-color 0.45s ease, transform 0.45s var(--ease-editorial);
     }
 
-    .film-window .film-poster,
-    .film-window video {
-      position: absolute;
-      inset: 0;
+    .division-card:hover {
+      border-color: rgba(198, 164, 100, 0.52);
+      transform: translateY(-4px);
+    }
+
+    .division-media {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+    }
+
+    .division-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.95s var(--ease-editorial);
     }
 
-    /* Ancla arriba y escala hacia abajo para ocultar por completo los subtítulos inferiores del clip */
-    .film-window video.crop-subtitles {
-      transform-origin: center top;
-      transform: scale(1.26);
+    .division-card:hover .division-media img {
+      transform: scale(1.05);
     }
 
-    .film-window video {
-      opacity: 0;
-      transition: opacity 0.9s var(--ease-out);
-    }
-
-    .film-window video.is-ready { opacity: 1; }
-
-    .uniacke-note {
-      font-size: 0.9rem;
-      color: var(--ink-dark-muted);
-      max-width: 48ch;
-    }
-
-    .material-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .mat-tile {
-      cursor: pointer;
-    }
-
-    .mat-tile-img {
-      overflow: hidden;
-      background: var(--marble-tone);
-      margin-bottom: 0.55rem;
-    }
-
-    .mat-tile img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      transition: transform 0.9s var(--ease-out);
-    }
-
-    .mat-tile:hover img { transform: scale(1.05); }
-
-    .mat-tile span {
-      font-family: var(--f-mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-      display: block;
-      transition: color 0.3s;
-    }
-
-    .mat-tile:hover span { color: var(--gold-deep); }
-
-    /* 3 Pilares Horizontales exactos a la v1 */
-    .pillars-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line-dark);
-      padding-top: 2.75rem;
-    }
-
-    .pillar-col {
-      padding-right: clamp(1.25rem, 3vw, 2.75rem);
-    }
-
-    .pillar-col + .pillar-col {
-      padding-left: clamp(1.25rem, 3vw, 2.75rem);
-      border-left: 1px solid var(--line-dark);
-    }
-
-    .pillar-col h3 {
-      font-family: var(--f-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      color: var(--ink-dark);
-      margin: 0.85rem 0 0.7rem;
-    }
-
-    .pillar-col p {
-      font-size: 0.88rem;
-      color: var(--ink-dark-muted);
-      line-height: 1.75;
-    }
-
-    /* ==========================================================================
-       8. SECCIÓN 02 · OBRA Y MATERIA (GRILLA ASIMÉTRICA V1 · CERO STICKERS)
-       ========================================================================== */
-    .section-head-split {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 2.5rem;
-      margin-bottom: clamp(3rem, 5.5vw, 4.75rem);
-      flex-wrap: wrap;
-    }
-
-    .section-head-note {
-      max-width: 44ch;
-      font-size: 0.92rem;
-      color: var(--ink-dark-muted);
-    }
-
-    .works-editorial {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(3.5rem, 6vw, 5.5rem);
-    }
-
-    .works-row-a {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: clamp(2rem, 4.5vw, 4.25rem);
-      align-items: start;
-    }
-
-    .works-row-b {
-      display: grid;
-      grid-template-columns: 0.82fr 1.18fr;
-      gap: clamp(2rem, 4.5vw, 4.25rem);
-      align-items: start;
-    }
-
-    .work-offset { margin-top: 4.5rem; }
-
-    .work-card {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .work-frame {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--marble-tone);
-    }
-
-    .work-frame.is-wide img { aspect-ratio: 16 / 10.5; }
-    .work-frame.is-tall img { aspect-ratio: 4 / 4.85; }
-
-    .work-frame img {
-      width: 100%;
-      object-fit: cover;
-      transition: transform 1.1s var(--ease-out);
-    }
-
-    .work-card:hover .work-frame img { transform: scale(1.045); }
-
-    /* Indicador sutil que SOLO aparece al pasar el mouse (cero stickers fijos) */
-    .work-hover-cue {
+    .division-badge {
       position: absolute;
+      top: 1.25rem;
       left: 1.25rem;
-      bottom: 1.25rem;
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
+      background: rgba(20, 17, 14, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(198, 164, 100, 0.38);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--ink-light);
-      background: rgba(13, 13, 12, 0.76);
-      padding: 0.5rem 0.9rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-      pointer-events: none;
+      color: var(--brass);
     }
 
-    .work-card:hover .work-hover-cue,
-    .gal-card:hover .work-hover-cue,
-    .runway-plate:hover .work-hover-cue {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .work-ledger {
-      margin-top: 1.35rem;
-      padding-top: 1.05rem;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .work-title-row {
+    .division-body {
+      padding: 2.5rem 2.35rem;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
+      flex-direction: column;
+      flex-grow: 1;
     }
 
-    .work-title {
-      font-family: var(--f-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
-      color: var(--ink-dark);
-      transition: color 0.35s;
+    .division-logo-box {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.35rem;
     }
 
-    .work-card:hover .work-title,
-    .gal-card:hover .work-title { color: var(--gold-deep); }
-
-    .work-code {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      color: var(--gold-deep);
-      white-space: nowrap;
+    .division-logo-box img {
+      max-height: 66px;
+      width: auto;
+      object-fit: contain;
     }
 
-    .work-meta-line {
-      margin-top: 0.45rem;
-      font-family: var(--f-mono);
-      font-size: 0.6rem;
+    .division-lead {
+      font-size: 0.74rem;
+      font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-dark-muted);
+      color: var(--brass);
+      margin-bottom: 0.6rem;
+    }
+
+    .division-body h3 {
+      font-family: var(--serif);
+      font-size: 1.95rem;
+      font-weight: 400;
+      margin-bottom: 0.95rem;
+    }
+
+    .division-desc {
+      color: var(--light-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.65rem;
+      font-weight: 300;
+    }
+
+    .division-list {
+      list-style: none;
+      display: grid;
+      gap: 0.68rem;
+      margin-bottom: 2.25rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--espresso-border);
+      font-size: 0.9rem;
+      color: var(--light-text);
+    }
+
+    .division-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .division-list li::before {
+      content: "—";
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    .division-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
     }
 
     /* ==========================================================================
-       9. SECCIÓN 03 · SECUENCIA DE ESPACIOS (PASARELA INFINITA CON INERCIA REAL)
+       6. GALERÍA DE PROYECTOS, DISEÑOS Y ACABADOS (FILTRABLE + LIGHTBOX)
        ========================================================================== */
-    .runway-section {
-      background: var(--black);
-      color: var(--ink-light);
-      padding: clamp(5rem, 8vw, 7.5rem) 0;
-      border-top: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
-      overflow: hidden;
-    }
-
-    .runway-head {
+    .portfolio-top {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1.5rem;
       margin-bottom: 3.25rem;
+    }
+
+    .portfolio-top h2 {
+      font-size: clamp(2.15rem, 4vw, 3.45rem);
+      margin-top: 0.75rem;
+    }
+
+    .filter-bar {
+      display: flex;
       flex-wrap: wrap;
+      gap: 0.65rem;
     }
 
-    .runway-viewport {
-      width: 100%;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: pan-y;
-    }
-
-    .runway-viewport.is-dragging { cursor: grabbing; }
-
-    .runway-track {
-      display: flex;
-      align-items: flex-end;
-      gap: 2.25rem;
-      width: max-content;
-      will-change: transform;
-      padding: 0 1.5rem;
-    }
-
-    .runway-plate {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .runway-plate.is-portrait { width: 310px; }
-    .runway-plate.is-portrait .plate-img-wrap img { aspect-ratio: 4 / 5; }
-
-    .runway-plate.is-square { width: 340px; }
-    .runway-plate.is-square .plate-img-wrap img { aspect-ratio: 1 / 1; }
-
-    .runway-plate.is-wide { width: 410px; }
-    .runway-plate.is-wide .plate-img-wrap img { aspect-ratio: 16 / 10.5; }
-
-    .plate-img-wrap {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--black-soft);
-    }
-
-    .plate-img-wrap img {
-      width: 100%;
-      object-fit: cover;
-      pointer-events: none;
-      transition: transform 0.9s var(--ease-out);
-    }
-
-    .runway-plate:hover .plate-img-wrap img { transform: scale(1.045); }
-
-    .plate-foot {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--line-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .plate-foot h4 {
-      font-family: var(--f-serif);
-      font-size: 1.38rem;
-      font-weight: 400;
-      color: var(--ink-light);
-      transition: color 0.3s;
-    }
-
-    .runway-plate:hover .plate-foot h4 { color: var(--gold); }
-
-    .plate-div {
-      font-family: var(--f-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--stone-border);
+      color: var(--muted);
+      padding: 0.68rem 1.25rem;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
-      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s ease;
     }
 
-    /* ==========================================================================
-       10. SECCIÓN 04 · UN SOLO MÉTODO (3 COLUMNAS HORIZONTALES V1 SOBRE NEGRO)
-       ========================================================================== */
-    .method-grid-3 {
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--espresso);
+      color: var(--light-text);
+      border-color: var(--espresso);
+    }
+
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      margin-top: 3.5rem;
-      border-top: 1px solid var(--line-light);
-      border-bottom: 1px solid var(--line-light);
+      gap: 1.85rem;
     }
 
-    .method-col {
-      padding: clamp(2.25rem, 3.8vw, 3.25rem) clamp(1.5rem, 2.8vw, 2.5rem);
+    .work-card {
+      background: var(--stone-card);
+      border: 1px solid var(--stone-border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.45s var(--ease-editorial), box-shadow 0.45s ease;
+    }
+
+    .work-card.hidden {
+      display: none;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 42px rgba(20, 17, 14, 0.09);
+    }
+
+    .work-img-wrap {
       position: relative;
-      background: var(--black);
-      transition: background-color 0.65s var(--ease-out);
+      aspect-ratio: 4 / 3.8;
+      overflow: hidden;
+      background: var(--espresso);
     }
 
-    .method-col + .method-col {
-      border-left: 1px solid var(--line-light);
+    .work-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-editorial);
     }
 
-    .method-col::before {
-      content: '';
+    .work-card:hover .work-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .work-tag {
       position: absolute;
-      top: -1px;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.7s var(--ease-out);
-    }
-
-    /* Café espresso estrictamente como reflejo táctil al pasar el mouse */
-    .method-col:hover {
-      background: var(--espresso-hover);
-    }
-
-    .method-col:hover::before {
-      transform: scaleX(1);
-    }
-
-    .method-col h3 {
-      font-family: var(--f-serif);
-      font-size: 1.9rem;
-      font-weight: 400;
-      color: var(--ink-light);
-      margin: 1rem 0 0.9rem;
-    }
-
-    .method-col p {
-      font-size: 0.9rem;
-      color: var(--ink-light-muted);
-      margin-bottom: 2.25rem;
-      line-height: 1.8;
-    }
-
-    .method-deliverable {
-      font-family: var(--f-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(20, 17, 14, 0.84);
+      color: var(--light-text);
+      padding: 0.38rem 0.85rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-light-muted);
-      transition: color 0.45s;
     }
 
-    .method-col:hover .method-deliverable { color: var(--gold); }
+    .work-info {
+      padding: 1.5rem 1.6rem;
+    }
+
+    .work-info span {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      margin-bottom: 0.35rem;
+    }
+
+    .work-info h3 {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      margin-bottom: 0.42rem;
+    }
+
+    .work-info p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
     /* ==========================================================================
-       11. SECCIÓN 05 · DIRECCIÓN & OFICIO (RETRATOS COMPLETOS DESFASADOS V1)
+       7. DIRECCIÓN & LIDERAZGO (50/50 EQUILIBRADO)
        ========================================================================== */
-    .leaders-intro {
-      max-width: 52ch;
-      margin-top: 1.35rem;
-      font-size: 0.95rem;
-      color: var(--ink-dark-muted);
+    .leadership-section {
+      padding: clamp(4.75rem, 8.5vw, 7.75rem) 0;
+      background: var(--stone-alt);
+      border-top: 1px solid var(--stone-border);
+      border-bottom: 1px solid var(--stone-border);
     }
 
     .leaders-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: clamp(3rem, 6.5vw, 6.5rem);
-      margin-top: 4rem;
-      align-items: start;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      margin-top: 3.5rem;
     }
 
     .leader-card {
       display: flex;
       flex-direction: column;
-    }
-
-    .leader-card.is-staggered { margin-top: 4.75rem; }
-
-    /* Retratos respetando su formato íntegro sin recortes forzados */
-    .leader-portrait {
-      width: 100%;
+      background: var(--stone-bg);
+      border: 1px solid var(--stone-border);
       overflow: hidden;
-      background: var(--marble-tone);
     }
 
-    .leader-portrait img {
+    .leader-photo {
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      background: #231E1A;
+    }
+
+    .leader-photo img {
       width: 100%;
-      height: auto;
+      height: 100%;
       object-fit: cover;
-      transition: transform 1.15s var(--ease-out);
+      object-position: center top;
+      transition: transform 0.9s var(--ease-editorial);
     }
 
-    .leader-card:hover .leader-portrait img { transform: scale(1.03); }
-
-    .leader-ledger {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line-dark);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-    }
-
-    .leader-name {
-      font-family: var(--f-serif);
-      font-size: 2.2rem;
-      font-weight: 400;
-      color: var(--ink-dark);
-      margin-top: 0.85rem;
-      line-height: 1.1;
-    }
-
-    .leader-role {
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-      margin-top: 0.45rem;
-      display: block;
-    }
-
-    .leader-quote {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-size: 1.38rem;
-      line-height: 1.46;
-      color: var(--ink-dark);
-      border-left: 1.5px solid var(--gold-deep);
-      padding-left: 1.2rem;
-      margin: 1.5rem 0 1.3rem;
+    .leader-card:hover .leader-photo img {
+      transform: scale(1.03);
     }
 
     .leader-bio {
-      font-size: 0.9rem;
-      color: var(--ink-dark-muted);
-      margin-bottom: 1.75rem;
-      line-height: 1.8;
+      padding: 2.35rem 2.15rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .leader-role {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--walnut);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .leader-bio h3 {
+      font-family: var(--serif);
+      font-size: 2.05rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .leader-bio p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 1.45rem;
+    }
+
+    .leader-quote {
+      margin-top: auto;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--ink);
+      padding-left: 1rem;
+      border-left: 2px solid var(--walnut);
     }
 
     /* ==========================================================================
-       12. SECCIÓN 06 · PORTAL AL ARCHIVO (SILENCIO V1 + SUSURRO ATMOSFÉRICO)
+       8. PUENTE AL ECOSISTEMA DIGITAL & PROTOCOLO OFICIAL DE CITAS
        ========================================================================== */
-    .portal-section {
-      position: relative;
-      background: var(--black);
-      color: var(--ink-light);
-      padding: clamp(5.5rem, 9vw, 8.5rem) 0;
-      overflow: hidden;
+    .ecosystem-bridge {
+      padding: clamp(4.75rem, 8vw, 7.25rem) 0;
+      background: var(--espresso);
+      color: var(--light-text);
     }
 
-    .portal-whisper-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transform: scale(1.04);
-      transition: opacity 0.9s var(--ease-out), transform 1.4s var(--ease-out);
-      pointer-events: none;
-    }
-
-    .portal-whisper-bg.is-visible {
-      opacity: 0.16;
-      transform: scale(1);
-    }
-
-    .portal-split {
-      position: relative;
-      z-index: 2;
+    .bridge-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(2.5rem, 6vw, 5.5rem);
-      align-items: center;
-    }
-
-    .portal-desc {
-      margin: 1.4rem 0 2.15rem;
-      max-width: 46ch;
-      font-size: 0.94rem;
-      color: var(--ink-light-muted);
-    }
-
-    .portal-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .portal-link-box {
-      width: 100%;
-      text-align: left;
-      padding: 2rem 2.25rem;
-      border: 1px solid var(--line-light);
-      background: rgba(12, 12, 11, 0.72);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      transition: border-color 0.45s, background-color 0.55s var(--ease-out);
-    }
-
-    .portal-link-box:hover {
-      border-color: var(--gold);
-      background: rgba(26, 21, 17, 0.9);
-    }
-
-    .portal-link-box h3 {
-      font-family: var(--f-serif);
-      font-size: 1.85rem;
-      font-weight: 400;
-      color: var(--ink-light);
-      margin-top: 0.3rem;
-    }
-
-    .portal-arrow {
-      font-family: var(--f-mono);
-      font-size: 1.05rem;
-      color: var(--gold);
-      transition: transform 0.45s var(--ease-out);
-    }
-
-    .portal-link-box:hover .portal-arrow { transform: translateX(6px); }
-
-    /* ==========================================================================
-       13. VISTA 2 · SALA DE COLECCIONES (CATÁLOGO DUAL COMPLETO)
-       ========================================================================== */
-    .catalog-hero {
-      background: var(--black);
-      color: var(--ink-light);
-      padding: 9.5rem 0 4.5rem;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .cat-hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
       gap: 2.5rem;
-      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .bridge-box {
+      background: var(--espresso-elevated);
+      border: 1px solid var(--espresso-border);
+      padding: clamp(2.1rem, 4vw, 3.35rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bridge-box.highlight {
+      border-color: rgba(198, 164, 100, 0.45);
+      background: linear-gradient(155deg, #221B16 0%, #16120F 100%);
+    }
+
+    .bridge-box h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      font-weight: 400;
+      margin: 0.85rem 0 1rem;
+    }
+
+    .bridge-box p {
+      color: var(--light-muted);
+      font-size: 0.96rem;
+      font-weight: 300;
+      margin-bottom: 1.85rem;
+    }
+
+    .protocol-list {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .protocol-item {
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--espresso-border);
+    }
+
+    .protocol-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .protocol-item strong {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.32rem;
+    }
+
+    .protocol-item span {
+      font-size: 0.92rem;
+      color: var(--light-muted);
+    }
+
+    /* ==========================================================================
+       9. PIE DE PÁGINA & CRÉDITO VANGUARD DIGITAL SYSTEMS
+       ========================================================================== */
+    .footer {
+      background: #0E0C0A;
+      color: var(--light-muted);
+      padding: 4.25rem 0 2.35rem;
+      border-top: 1px solid rgba(198, 164, 100, 0.18);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 2.5rem;
       padding-bottom: 3rem;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .cat-hero-copy {
-      max-width: 54ch;
-      margin-top: 1.25rem;
-      font-size: 0.95rem;
-      color: var(--ink-light-muted);
-    }
-
-    .cat-logo-frame {
-      display: flex;
-      align-items: center;
-      gap: 1.65rem;
-      padding: 1.15rem 1.85rem;
-      border: 1px solid var(--line-light);
-    }
-
-    .cat-logo-frame img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .cat-filter-row {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      padding-top: 2rem;
-    }
-
-    .cat-tab {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 0.85rem 1.45rem;
-      border: 1px solid var(--line-light);
-      color: var(--ink-light);
-      transition: all 0.35s;
-    }
-
-    .cat-tab:hover { border-color: var(--gold); color: var(--gold); }
-    .cat-tab.is-active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--black);
-      font-weight: 500;
-    }
-
-    .cat-division-block.is-hidden { display: none; }
-
-    /* Franja Negra Completa: Del Trazo a la Realidad (Casa Módena v1) */
-    .trazo-band {
-      background: var(--black);
-      color: var(--ink-light);
-      padding: clamp(4.5rem, 7vw, 6.75rem) 0;
-      border-bottom: 1px solid var(--line-light);
-    }
-
-    .trazo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.75rem, 3vw, 2.5rem);
-      margin-top: 2.75rem;
-      padding-top: 2.25rem;
-      border-top: 1px solid var(--line-light);
-    }
-
-    .trazo-card { cursor: pointer; display: flex; flex-direction: column; }
-
-    .trazo-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.9rem;
-    }
-
-    .trazo-img {
-      width: 100%;
-      aspect-ratio: 4 / 3.1;
-      overflow: hidden;
-      background: var(--black-soft);
-    }
-
-    .trazo-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 1s var(--ease-out);
-    }
-
-    .trazo-card:hover .trazo-img img { transform: scale(1.05); }
-
-    .trazo-card h3 {
-      font-family: var(--f-serif);
-      font-size: 1.65rem;
-      font-weight: 400;
-      color: var(--ink-light);
-      margin: 1.2rem 0 0.5rem;
-      transition: color 0.35s;
-    }
-
-    .trazo-card:hover h3 { color: var(--gold); }
-    .trazo-card p { font-size: 0.87rem; color: var(--ink-light-muted); }
-
-    /* Grilla Editorial Variada de Arquitectura (10 obras sin repetir ritmo) */
-    .arq-stack {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(3.5rem, 6vw, 5.25rem);
-      margin-top: 3.5rem;
-    }
-
-    .arq-anchor {
-      display: grid;
-      grid-template-columns: 1.32fr 0.68fr;
-      gap: clamp(2rem, 4.5vw, 4rem);
-      align-items: center;
-      padding-bottom: 3.5rem;
-      border-bottom: 1px solid var(--line-dark);
-      cursor: pointer;
-    }
-
-    .arq-anchor-img {
-      overflow: hidden;
-      background: var(--marble-tone);
-    }
-
-    .arq-anchor-img img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      transition: transform 1.1s var(--ease-out);
-    }
-
-    .arq-anchor:hover .arq-anchor-img img { transform: scale(1.045); }
-
-    .arq-anchor h3 {
-      font-family: var(--f-serif);
-      font-size: clamp(2rem, 3vw, 2.75rem);
-      font-weight: 400;
-      margin: 0.65rem 0 1rem;
-      color: var(--ink-dark);
-      transition: color 0.35s;
-    }
-
-    .arq-anchor:hover h3 { color: var(--gold-deep); }
-    .arq-anchor p { font-size: 0.92rem; color: var(--ink-dark-muted); margin-bottom: 1.5rem; }
-
-    .arq-row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.75rem, 3vw, 2.5rem);
-    }
-
-    .arq-row-asym-1 {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: start;
-    }
-
-    .arq-row-asym-2 {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: start;
-    }
-
-    .arq-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .gal-card { cursor: pointer; display: flex; flex-direction: column; }
-
-    .gal-img {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--marble-tone);
-    }
-
-    .gal-img.r-16-10 img { aspect-ratio: 16 / 10; }
-    .gal-img.r-4-3 img   { aspect-ratio: 4 / 3; }
-    .gal-img.r-4-5 img   { aspect-ratio: 4 / 5; }
-
-    .gal-img img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-      transition: transform 1.05s var(--ease-out);
-    }
-
-    .gal-card:hover .gal-img img { transform: scale(1.045); }
-
-    /* El Taller & Oficio (Negro puro, video limpio, cita con Crista) */
-    .taller-band {
-      background: var(--black);
-      color: var(--ink-light);
-      padding: clamp(4.75rem, 7.5vw, 7rem) 0;
-    }
-
-    .taller-split {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(2.5rem, 5vw, 4.5rem);
-      align-items: center;
-    }
-
-    .taller-copy {
-      margin: 1.35rem 0 2rem;
-      font-size: 0.94rem;
-      color: var(--ink-light-muted);
-    }
-
-    /* Atelier de Materia & Forma (Colecciones con Proporción Real + Doble Toma) */
-    .col-filters {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      margin: 2.25rem 0 3.75rem;
-    }
-
-    .col-chip {
-      font-family: var(--f-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 0.72rem 1.25rem;
-      border: 1px solid var(--line-dark);
-      color: var(--ink-dark);
-      transition: all 0.3s;
-    }
-
-    .col-chip:hover { border-color: var(--ink-dark); }
-    .col-chip.is-active {
-      background: var(--ink-dark);
-      border-color: var(--ink-dark);
-      color: var(--marble);
-    }
-
-    .col-group { margin-bottom: 5rem; }
-    .col-group:last-child { margin-bottom: 0; }
-    .col-group.is-hidden { display: none; }
-
-    .col-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1.5rem;
-      padding-bottom: 1.1rem;
-      margin-bottom: 2.25rem;
-      border-bottom: 1px solid var(--line-dark);
-      flex-wrap: wrap;
-    }
-
-    .col-head h3 {
-      font-family: var(--f-serif);
-      font-size: 2rem;
-      font-weight: 400;
-      color: var(--ink-dark);
-    }
-
-    .col-head p {
-      font-size: 0.86rem;
-      color: var(--ink-dark-muted);
-    }
-
-    .furn-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(1.75rem, 3.2vw, 2.75rem);
-      align-items: start;
-    }
-
-    .furn-card { cursor: pointer; display: flex; flex-direction: column; }
-
-    .furn-stage {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--marble-pure);
-    }
-
-    .furn-stage.ratio-wide     { aspect-ratio: 4 / 3; }
-    .furn-stage.ratio-portrait { aspect-ratio: 4 / 4.8; }
-
-    .furn-stage img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: opacity 0.7s var(--ease-out), transform 1s var(--ease-out);
-    }
-
-    .furn-stage.is-cutout img.img-studio {
-      object-fit: contain;
-      padding: 1.25rem;
-      background: var(--marble-pure);
-    }
-
-    .furn-stage img.img-studio { opacity: 1; transform: scale(1); }
-    .furn-stage img.img-room   { opacity: 0; transform: scale(1.045); }
-
-    .furn-card:hover .furn-stage img.img-studio { opacity: 0; }
-    .furn-card:hover .furn-stage img.img-room   { opacity: 1; transform: scale(1); }
-
-    .furn-meta {
-      margin-top: 1.15rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .furn-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .furn-title-row h4 {
-      font-family: var(--f-serif);
-      font-size: 1.55rem;
-      font-weight: 400;
-      color: var(--ink-dark);
-      transition: color 0.35s;
-    }
-
-    .furn-card:hover .furn-title-row h4 { color: var(--gold-deep); }
-
-    .furn-sub {
-      margin-top: 0.35rem;
-      font-family: var(--f-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-    }
-
-    .mini-swatches {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.7rem;
-    }
-
-    .mini-swatch-sq {
-      width: 16px;
-      height: 16px;
-      object-fit: cover;
-      border: 1px solid rgba(21, 20, 18, 0.25);
-    }
-
-    /* ==========================================================================
-       14. DOSSIER / FICHA TÉCNICA DE PANTALLA COMPLETA (POLIFORM + CARL HANSEN)
-       ========================================================================== */
-    .dossier-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9500;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      overflow-y: auto;
-      transition: opacity 0.45s var(--ease-out), visibility 0.45s;
-    }
-
-    .dossier-overlay.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: all;
-    }
-
-    .dossier-overlay.theme-light {
-      background: var(--marble-pure);
-      color: var(--ink-dark);
-      --d-border: rgba(21, 20, 18, 0.12);
-      --d-muted: #5C5953;
-      --d-gold: #9A793E;
-      --d-btn-bg: #111110;
-      --d-btn-txt: #F7F6F2;
-      --d-surface: #F2F0EA;
-    }
-
-    .dossier-overlay.theme-dark {
-      background: #0D0D0C;
-      color: var(--ink-light);
-      --d-border: rgba(244, 242, 236, 0.12);
-      --d-muted: #A6A198;
-      --d-gold: #C4A265;
-      --d-btn-bg: #F4F2EC;
-      --d-btn-txt: #0D0D0C;
-      --d-surface: #151412;
-    }
-
-    .dossier-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem clamp(1.5rem, 4.5vw, 4rem);
-      border-bottom: 1px solid var(--d-border);
-      background: inherit;
-    }
-
-    .dossier-code {
-      font-family: var(--f-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.22em;
-      color: var(--d-gold);
-    }
-
-    .dossier-close {
-      font-family: var(--f-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: inherit;
-      padding: 0.45rem 0.1rem;
-      transition: color 0.3s;
-    }
-
-    .dossier-close:hover { color: var(--d-gold); }
-
-    .dossier-body {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4.5vw, 4rem) 5rem;
-      display: grid;
-      grid-template-columns: 0.42fr 0.58fr;
-      gap: clamp(2.5rem, 5.5vw, 5.5rem);
-      align-items: start;
-    }
-
-    .dossier-body.is-furniture {
-      grid-template-columns: 0.58fr 0.42fr;
-    }
-
-    .dossier-body.is-furniture .dossier-info { order: 2; }
-    .dossier-body.is-furniture .dossier-gallery { order: 1; }
-
-    .dossier-info {
-      position: sticky;
-      top: 5.75rem;
-    }
-
-    .dossier-div {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--d-gold);
-    }
-
-    .dossier-title {
-      font-family: var(--f-serif);
-      font-size: clamp(2.25rem, 3.6vw, 3.25rem);
-      font-weight: 400;
-      line-height: 1.1;
-      margin: 0.65rem 0 1.35rem;
-    }
-
-    .dossier-story {
-      font-size: 0.95rem;
-      line-height: 1.82;
-      color: var(--d-muted);
-    }
-
-    .banda-swatches {
-      margin-top: 1.85rem;
-      padding-top: 1.45rem;
-      border-top: 1px solid var(--d-border);
-    }
-
-    .banda-label {
-      font-family: var(--f-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--d-muted);
-      margin-bottom: 0.9rem;
-      display: block;
-    }
-
-    .banda-label strong { color: inherit; font-weight: 500; }
-
-    .banda-grid {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .swatch-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.45rem;
-      text-align: left;
-    }
-
-    .swatch-img-box {
-      width: 58px;
-      height: 58px;
-      padding: 3px;
-      border: 1px solid var(--d-border);
-      transition: border-color 0.3s;
-    }
-
-    .swatch-tile.is-active .swatch-img-box,
-    .swatch-tile:hover .swatch-img-box {
-      border-color: var(--d-gold);
-      border-width: 1.5px;
-    }
-
-    .swatch-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .swatch-name {
-      font-family: var(--f-mono);
-      font-size: 0.58rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--d-muted);
-    }
-
-    .swatch-tile.is-active .swatch-name { color: inherit; }
-
-    .dossier-specs {
-      margin-top: 2rem;
-      padding: 1.65rem 0;
-      border-top: 1px solid var(--d-border);
-      border-bottom: 1px solid var(--d-border);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.4rem 1.75rem;
-    }
-
-    .spec-item-k {
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--d-muted);
-      display: block;
-      margin-bottom: 0.35rem;
-    }
-
-    .spec-item-v {
-      font-size: 0.9rem;
-      font-weight: 400;
-      line-height: 1.5;
-    }
-
-    .dossier-cta {
-      display: block;
-      width: 100%;
-      margin-top: 1.85rem;
-      padding: 1.15rem 1.5rem;
-      text-align: center;
-      background: var(--d-btn-bg);
-      color: var(--d-btn-txt);
-      font-family: var(--f-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: opacity 0.3s;
-    }
-
-    .dossier-cta:hover { opacity: 0.86; }
-
-    .dossier-subnote {
-      margin-top: 0.8rem;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--d-muted);
-    }
-
-    .dossier-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-
-    .d-photo-hero {
-      width: 100%;
-      background: var(--d-surface);
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-
-    .d-photo-hero img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.85s var(--ease-out);
-    }
-
-    .d-photo-hero:hover img { transform: scale(1.015); }
-
-    .d-photo-hero.is-cutout img {
-      max-height: 74vh;
-      object-fit: contain;
-      padding: 2rem;
-      margin: 0 auto;
-    }
-
-    .d-photo-cap {
-      padding: 0.75rem 0 0.2rem;
-      font-family: var(--f-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      color: var(--d-muted);
-    }
-
-    .d-photo-pair {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-      align-items: start;
-    }
-
-    .d-photo-sub {
-      background: var(--d-surface);
-      overflow: hidden;
-      cursor: zoom-in;
-    }
-
-    .d-photo-sub img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.85s var(--ease-out);
-    }
-
-    .d-photo-sub:hover img { transform: scale(1.03); }
-
-    .dossier-related {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 3.5rem clamp(1.5rem, 4.5vw, 4rem) 5rem;
-      border-top: 1px solid var(--d-border);
-    }
-
-    .related-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .rel-card { cursor: pointer; }
-    .rel-card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      background: var(--d-surface);
-      margin-bottom: 0.85rem;
-      transition: transform 0.8s var(--ease-out);
-    }
-    .rel-card:hover img { transform: scale(1.03); }
-    .rel-card h4 {
-      font-family: var(--f-serif);
-      font-size: 1.32rem;
-      font-weight: 400;
-    }
-
-    .zoom-box {
-      position: fixed;
-      inset: 0;
-      z-index: 9900;
-      background: rgba(10, 10, 9, 0.96);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.35s;
-      cursor: zoom-out;
-    }
-
-    .zoom-box.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: all;
-    }
-
-    .zoom-box img {
-      max-width: 94vw;
-      max-height: 92vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .zoom-close {
-      position: fixed;
-      top: 1.5rem;
-      right: 2rem;
-      font-family: var(--f-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-    }
-
-    /* ==========================================================================
-       15. PIE DE PÁGINA
-       ========================================================================== */
-    .site-footer {
-      background: var(--black);
-      color: var(--ink-light);
-      border-top: 1px solid var(--line-light);
-      padding: 5rem 0 2.75rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.82fr 0.83fr;
-      gap: 3rem;
-      padding-bottom: 3.25rem;
-      border-bottom: 1px solid var(--line-light);
+      border-bottom: 1px solid rgba(244, 239, 230, 0.1);
     }
 
     .footer-logos {
       display: flex;
       align-items: center;
-      gap: 2rem;
-      margin-bottom: 1.35rem;
+      gap: 1.35rem;
+      margin-bottom: 1.15rem;
     }
 
-    .footer-logos img { height: 46px; width: auto; }
-    .footer-desc { font-size: 0.88rem; color: var(--ink-light-muted); max-width: 42ch; }
+    .footer-logos img {
+      height: 46px;
+      width: auto;
+    }
 
-    .footer-col h4 {
-      font-family: var(--f-mono);
-      font-size: 0.66rem;
-      letter-spacing: 0.22em;
+    .footer h4 {
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.2rem;
+      color: var(--light-text);
+      margin-bottom: 1.15rem;
     }
 
-    .footer-list {
+    .footer-links {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.72rem;
-      font-size: 0.86rem;
-      color: var(--ink-light-muted);
+      display: grid;
+      gap: 0.68rem;
+      font-size: 0.9rem;
     }
 
-    .footer-list a:hover { color: var(--gold); }
+    .footer-links a:hover {
+      color: var(--brass);
+    }
 
     .footer-bottom {
       padding-top: 1.85rem;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-      color: var(--ink-light-muted);
+      font-size: 0.8rem;
+      color: rgba(244, 239, 230, 0.52);
+    }
+
+    .vanguard-credit span {
+      color: var(--brass);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    /* Modal Lightbox de Inspección de Obra */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 12, 10, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 980px;
+      width: 100%;
+      background: var(--espresso-elevated);
+      border: 1px solid rgba(198, 164, 100, 0.38);
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      object-fit: cover;
+    }
+
+    .lightbox-details {
+      padding: 2.6rem 2.1rem;
+      color: var(--light-text);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(20, 17, 14, 0.88);
+      border: 1px solid rgba(244, 239, 230, 0.32);
+      color: var(--light-text);
+      width: 40px;
+      height: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
     }
 
     /* ==========================================================================
-       16. RESPONSIVE (MÓVIL PRIORITARIO)
+       10. ADAPTACIÓN RESPONSIVA (TABLET Y MÓVIL)
        ========================================================================== */
-    @media (max-width: 980px) {
-      .nav-firma, .nav-catalogo { display: none !important; }
-      .nav-firma.is-mobile-open,
-      body.in-catalog .nav-catalogo.is-mobile-open {
-        display: flex !important;
-        flex-direction: column;
-        position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: rgba(12, 12, 11, 0.98);
-        border-bottom: 1px solid var(--line-light);
-        padding: 2rem;
-        gap: 1.4rem;
-      }
-
-      .mobile-toggle { display: inline-block; }
-
-      .dual-hero { flex-direction: column; height: auto; min-height: 100svh; }
-      .dual-pane { min-height: 50svh; justify-content: center; padding-top: 5.5rem; }
-      .dual-pane + .dual-pane { border-left: none; border-top: 1px solid var(--line-light); }
-
-      .manifesto-head, .editorial-spread, .pillars-bar,
-      .works-row-a, .works-row-b, .method-grid-3,
-      .leaders-grid, .portal-split, .trazo-grid,
-      .arq-anchor, .arq-row-3, .arq-row-asym-1, .arq-row-asym-2, .arq-row-2,
-      .taller-split, .furn-grid-3,
-      .dossier-body, .dossier-body.is-furniture, .related-grid, .footer-grid {
+    @media (max-width: 1024px) {
+      .hero-bottom-grid,
+      .manifesto-header,
+      .divisions-split,
+      .leaders-grid,
+      .bridge-grid,
+      .footer-top,
+      .lightbox-inner {
         grid-template-columns: 1fr;
       }
 
-      .collage-detail { margin-left: 0; }
-      .pillar-col, .pillar-col + .pillar-col { padding: 1.5rem 0; border-left: none; }
-      .pillar-col + .pillar-col { border-top: 1px solid var(--line-dark); }
-      .work-offset, .leader-card.is-staggered { margin-top: 0; }
-      .method-col + .method-col { border-left: none; border-top: 1px solid var(--line-light); }
-      .dossier-info { position: static; }
-      .dossier-body.is-furniture .dossier-info { order: 1; }
-      .dossier-body.is-furniture .dossier-gallery { order: 2; }
-      .d-photo-pair { grid-template-columns: 1fr; }
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--espresso);
+        flex-direction: column;
+        padding: 1.75rem;
+        gap: 1.25rem;
+        border-bottom: 1px solid rgba(198, 164, 100, 0.25);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .metrics-strip,
+      .pillars-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- PRELOADER SOBRIO CON LOGOS REALES EN DORADO SUTIL -->
-  <div class="veil-screen" id="preloader">
-    <div class="veil-logos">
-      <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" class="logo-gold" />
-      <span class="veil-sep"></span>
-      <img src="logo-tribu.png" alt="Tribu Mobiliario y Acabados" class="logo-gold" />
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-cluster" aria-label="Inicio Grupo Tribu">
+        <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" />
+        <span class="brand-divider"></span>
+        <img src="logo-tribu.png" alt="Tribu Mobiliario y Acabados" />
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">Menú</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">La Firma</a></li>
+        <li><a href="#divisiones">Divisiones</a></li>
+        <li><a href="#obras">Obras & Diseños</a></li>
+        <li><a href="#liderazgo">Dirección</a></li>
+        <li><a href="catalogo.html">Catálogo Dual</a></li>
+        <li><a href="visualizador.html" class="nav-pill">Visualization Center</a></li>
+      </ul>
     </div>
-    <span class="veil-label">Tribu · Honduras</span>
-    <div class="veil-line"></div>
-  </div>
-
-  <!-- TRANSICIÓN EDITORIAL VOGUE ENTRE VISTAS -->
-  <div class="route-veil" id="routeVeil" aria-hidden="true">
-    <div class="veil-logos">
-      <img src="logo-arq-tribu.png" alt="" class="logo-gold" />
-      <span class="veil-sep"></span>
-      <img src="logo-tribu.png" alt="" class="logo-gold" />
-    </div>
-    <span class="veil-label" id="routeLabel">Sala de Colecciones · Honduras</span>
-  </div>
-
-  <!-- CABECERA TRANSPARENTE INTEGRADA -->
-  <header class="site-header" id="siteHeader">
-    <a href="#top" class="brand" onclick="navigateView('firma', null, 'Tribu · Honduras'); return false;">
-      <span class="brand-word">TRIBU</span>
-      <span class="brand-sub" id="brandSub">Arquitectura &amp; Mobiliario</span>
-    </a>
-
-    <nav class="nav-firma" id="navFirma">
-      <a href="#esencia" class="nav-link" onclick="goFirma('esencia'); return false;">Esencia</a>
-      <a href="#obras" class="nav-link" onclick="goFirma('obras'); return false;">Obras</a>
-      <a href="#metodo" class="nav-link" onclick="goFirma('metodo'); return false;">Método</a>
-      <a href="#direccion" class="nav-link" onclick="goFirma('direccion'); return false;">Dirección</a>
-      <button type="button" class="nav-box-btn" onclick="navigateView('catalogo', null, 'Sala de Colecciones · Honduras')">
-        Catálogo Dual
-      </button>
-    </nav>
-
-    <nav class="nav-catalogo" id="navCatalogo">
-      <button type="button" class="nav-link" onclick="navigateView('firma', null, 'Tribu · Honduras')">
-        ← Volver a la Firma
-      </button>
-    </nav>
-
-    <button type="button" class="mobile-toggle" id="mobileToggle">Menú</button>
   </header>
 
-  <!-- ======================================================================
-       VISTA 1 · FIRMA (PÁGINA PRINCIPAL)
-       ====================================================================== -->
-  <main id="view-firma" class="view-panel is-active">
-
-    <!-- 00 · APERTURA DUAL (PORTADA ORIGINAL CON RESIDENCIA AL MAR + BIBLIOTECA CRISTA) -->
-    <section class="dual-hero" id="top">
-      <article class="dual-pane" onclick="navigateView('catalogo', 'div-arquitectura', 'División 01 · Arq. Tribu Estudio')">
-        <img src="hero-residencia.jpg" data-fallback="portada-arquitectura-jorge.jpg" alt="Arquitectura por Arq. Tribu Estudio" class="dual-bg" />
-        <div class="dual-veil"></div>
-        <div class="dual-inner">
-          <span class="mono-kicker">División 01 · Arquitectura</span>
-          <img src="logo-arq-tribu.png" alt="Logo Arq. Tribu Estudio" class="dual-logo logo-gold" />
-          <span class="dual-rule"></span>
-          <h1 class="dual-title">Espacio, Estructura y Luz</h1>
-          <p class="dual-director">Dirección: Arq. Jorge Zelaya · Obra Integral en Honduras</p>
-          <span class="dual-action">Explorar Obras →</span>
-        </div>
-      </article>
-
-      <article class="dual-pane" onclick="navigateView('catalogo', 'div-mobiliario', 'División 02 · Tribu Mobiliario')">
-        <img src="tribu-biblioteca-estar.jpg" data-fallback="portada-ebanisteria-crista.jpg" alt="Alta ebanistería por Tribu Mobiliario y Acabados" class="dual-bg" />
-        <div class="dual-veil"></div>
-        <div class="dual-inner">
-          <span class="mono-kicker">División 02 · Alta Ebanistería</span>
-          <img src="logo-tribu.png" alt="Logo Tribu Mobiliario y Acabados" class="dual-logo logo-gold" />
-          <span class="dual-rule"></span>
-          <h2 class="dual-title">Madera Sólida, Materia y Detalle</h2>
-          <p class="dual-director">Dirección: Crista Corrales · Taller de Autor</p>
-          <span class="dual-action">Ver Mobiliario →</span>
-        </div>
-      </article>
-    </section>
-
-    <!-- 01 · MANIFIESTO SOBRE MÁRMOL CARRARA + SPREAD LIAIGRE / ROSE UNIACKE -->
-    <section class="sec-marble" id="esencia">
-      <div class="container">
-        <div class="manifesto-head reveal">
-          <div class="ledger-tag">
-            <span class="mono-muted">Manifiesto · 01</span>
-            <span class="mono-kicker">Honduras Nacional</span>
-          </div>
-          <div>
-            <h2 class="display-serif">La arquitectura traza el límite. El mobiliario le da <em>alma</em>.</h2>
-            <p class="manifesto-copy">
-              Cuando el arquitecto y el ebanista dibujan sobre la misma mesa, la casa no se decora: nace completa. No construimos metros cuadrados en serie; proyectamos cómo se habita el espacio desde el primer muro de piedra hasta el ensamble de la última madera.
-            </p>
-          </div>
-        </div>
-
-        <!-- Spread Editorial Asimétrico sobre Mármol (100% interactivo) -->
-        <div class="editorial-spread">
-          <div class="liaigre-collage reveal">
-            <div class="collage-main" data-parallax="0.06" onclick="openDossier('TRB-ARQ-06')">
-              <img src="casa-doble-altura-escalera.jpg" data-fallback="arq-loft-doble-altura.jpg" alt="Escalera arquitectónica en concreto y madera" loading="lazy" />
-            </div>
-            <div class="collage-side">
-              <div class="collage-detail" data-parallax="-0.08" onclick="openDossier('TRB-MOB-09')">
-                <img src="tribu-detalle-madera.jpg" data-fallback="tribu-sala-listonados.jpg" alt="Detalle táctil de madera noble curada" loading="lazy" />
-              </div>
-              <span class="collage-caption">Oficio paralelo · Escala &amp; Veta</span>
-            </div>
-          </div>
-
-          <div class="uniacke-col reveal d-1">
-            <div class="film-window">
-              <img src="portada-arquitectura-jorge.jpg" data-fallback="hero-residencia.jpg" alt="Atmósfera arquitectónica" class="film-poster" />
-              <video autoplay muted loop playsinline preload="auto" class="crop-subtitles">
-                <source src="video-atmosfera-arquitectura.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <p class="uniacke-note">
-              Cada proyecto se define por su honestidad táctil: piedra labrada, madera sólida de poro abierto, latón envejecido y luz natural domesticada para el clima de Honduras.
-            </p>
-            <div class="material-strip">
-              <div class="mat-tile" onclick="openDossier('TRB-ARQ-03')">
-                <div class="mat-tile-img">
-                  <img src="arq-galeria-piedra.jpg" alt="Piedra natural" loading="lazy" />
-                </div>
-                <span>Piedra Natural</span>
-              </div>
-              <div class="mat-tile" onclick="openDossier('TRB-MOB-03')">
-                <div class="mat-tile-img">
-                  <img src="mesa-comedor-guanacaste-detalle.jpg" data-fallback="tribu-detalle-madera.jpg" alt="Madera sólida" loading="lazy" />
-                </div>
-                <span>Madera Noble</span>
-              </div>
-              <div class="mat-tile" onclick="openDossier('TRB-MOB-08')">
-                <div class="mat-tile-img">
-                  <img src="tribu-cielo-laton.jpg" data-fallback="tribu-salon-corporativo.jpg" alt="Latón cepillado" loading="lazy" />
-                </div>
-                <span>Latón &amp; Luz</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Pilares Horizontales exactos a la v1 -->
-        <div class="pillars-bar reveal">
-          <article class="pillar-col">
-            <span class="mono-kicker">01 / Visión Integral</span>
-            <h3>Arquitectura y Taller Unidos</h3>
-            <p>Eliminamos la fricción entre quien levanta la obra y quien viste los interiores. Estructura, iluminación y ebanistería fina nacen en la misma mesa de diseño.</p>
-          </article>
-          <article class="pillar-col">
-            <span class="mono-kicker">02 / Identidad Propia</span>
-            <h3>Piezas y Espacios de Autor</h3>
-            <p>Cada residencia, proyecto corporativo o mueble en madera sólida responde al clima, la luz y el carácter de quien lo habita. Cero fórmulas repetidas.</p>
-          </article>
-          <article class="pillar-col">
-            <span class="mono-kicker">03 / Respaldo Llave en Mano</span>
-            <h3>Cobertura en Toda Honduras</h3>
-            <p>Ejecutamos y entregamos proyectos completos en Tegucigalpa, Roatán, Tela, Copán, Choluteca y cualquier destino del país con supervisión directa.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 · OBRA Y MATERIA (ASIMETRÍA EDITORIAL V1 · CERO STICKERS) -->
-    <section class="sec-marble" id="obras" style="padding-top: 0;">
-      <div class="container">
-        <div class="section-head-split reveal">
-          <div>
-            <span class="mono-kicker">Archivo Seleccionado · 02</span>
-            <h2 class="display-serif">Obra y <em>Materia</em></h2>
-          </div>
-          <p class="section-head-note">
-            Cuatro piezas representativas de nuestro diálogo entre arquitectura y ebanistería. Tocá cualquier lámina para abrir su dossier completo y conversar directo con dirección.
-          </p>
-        </div>
-
-        <div class="works-editorial">
-          <div class="works-row-a">
-            <article class="work-card reveal" onclick="openDossier('TRB-ARQ-01')">
-              <div class="work-frame is-wide">
-                <img src="arq-loft-doble-altura.jpg" alt="Residencia de Doble Altura" loading="lazy" />
-                <span class="work-hover-cue">Ver Ficha Técnica →</span>
-              </div>
-              <div class="work-ledger">
-                <div class="work-title-row">
-                  <h3 class="work-title">Residencia de Doble Altura</h3>
-                  <span class="work-code">TRB-ARQ-01</span>
-                </div>
-                <p class="work-meta-line">Arq. Tribu Estudio · Espacio Residencial · Acero, Vidrio y Madera · Honduras</p>
-              </div>
-            </article>
-
-            <article class="work-card work-offset reveal d-1" onclick="openDossier('TRB-MOB-01')">
-              <div class="work-frame is-tall">
-                <img src="tribu-salon-corporativo.jpg" alt="Salón Corporativo de Autor" loading="lazy" />
-                <span class="work-hover-cue">Ver Ficha Técnica →</span>
-              </div>
-              <div class="work-ledger">
-                <div class="work-title-row">
-                  <h3 class="work-title">Salón Corporativo de Autor</h3>
-                  <span class="work-code">TRB-MOB-01</span>
-                </div>
-                <p class="work-meta-line">Tribu Mobiliario · Ebanistería Ejecutiva · Madera Noble y Herrería</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="works-row-b">
-            <article class="work-card reveal" onclick="openDossier('TRB-MOB-02')">
-              <div class="work-frame is-tall">
-                <img src="tribu-sala-listonados.jpg" alt="Sala de Listonados & Atmósfera" loading="lazy" />
-                <span class="work-hover-cue">Ver Ficha Técnica →</span>
-              </div>
-              <div class="work-ledger">
-                <div class="work-title-row">
-                  <h3 class="work-title">Sala de Listonados &amp; Atmósfera</h3>
-                  <span class="work-code">TRB-MOB-02</span>
-                </div>
-                <p class="work-meta-line">Tribu Mobiliario · Interiorismo Integral · Madera y Luz Indirecta</p>
-              </div>
-            </article>
-
-            <article class="work-card work-offset reveal d-1" onclick="openDossier('TRB-ARQ-02')">
-              <div class="work-frame is-wide">
-                <img src="arq-terraza-chimenea.jpg" alt="Terraza Social & Chimenea" loading="lazy" />
-                <span class="work-hover-cue">Ver Ficha Técnica →</span>
-              </div>
-              <div class="work-ledger">
-                <div class="work-title-row">
-                  <h3 class="work-title">Terraza Social &amp; Chimenea</h3>
-                  <span class="work-code">TRB-ARQ-02</span>
-                </div>
-                <p class="work-meta-line">Arq. Tribu Estudio · Arquitectura Exterior · Piedra Natural y Fuego · Honduras</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · SECUENCIA DE ESPACIOS Y DETALLES (PASARELA INFINITA ARRASTRABLE + CLIC CORREGIDO) -->
-    <section class="runway-section" id="secuencia">
-      <div class="container">
-        <div class="runway-head reveal">
-          <div>
-            <span class="mono-kicker">Bitácora Viva · 03</span>
-            <h2 class="display-serif">Secuencia de <em>Espacios y Detalles</em></h2>
-          </div>
-          <span class="mono-kicker" style="color: var(--ink-light-muted);">← Arrastrá o tocá cualquier lámina para abrir ficha →</span>
-        </div>
+  <!-- 01. PORTADA EDITORIAL (HERO) -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-logos reveal">
+        <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" />
+        <span class="sep"></span>
+        <img src="logo-tribu.png" alt="Tribu Mobiliario" />
       </div>
 
-      <div class="runway-viewport" id="runwayViewport">
-        <div class="runway-track" id="runwayTrack"></div>
-      </div>
-    </section>
+      <span class="eyebrow reveal delay-1">Arquitectura • Construcción • Ebanistería de Autor</span>
 
-    <!-- 04 · UN SOLO MÉTODO, CERO IMPROVISACIÓN (3 COLUMNAS V1 SOBRE NEGRO) -->
-    <section class="sec-black" id="metodo">
-      <div class="container">
-        <div class="section-head-split reveal" style="margin-bottom: 0;">
-          <div>
-            <span class="mono-kicker">Disciplina Operativa · 04</span>
-            <h2 class="display-serif">Un solo método,<br />cero <em>improvisación</em>.</h2>
-          </div>
-          <p class="section-head-note" style="color: var(--ink-light-muted);">
-            Desde una residencia completa hasta el equipamiento integral de un espacio comercial, nuestro proceso sincroniza obra gris, acabados y ebanistería en una sola línea de mando.
-          </p>
-        </div>
+      <h1 class="serif-title hero-title reveal delay-1">
+        La arquitectura construye el espacio. <em>El detalle construye el legado.</em>
+      </h1>
 
-        <div class="method-grid-3 reveal">
-          <article class="method-col">
-            <span class="mono-kicker">Fase 01 · Concepción</span>
-            <h3>Trazo &amp; Materialidad</h3>
-            <p>Levantamiento en sitio, anteproyecto arquitectónico y curaduría real de maderas, piedras, textiles y metales antes de mover una sola pared.</p>
-            <span class="method-deliverable">Entregable: Planos + Paleta Material</span>
-          </article>
+      <div class="hero-bottom-grid reveal delay-2">
+        <p class="hero-subtitle">
+          Más de una década proyectando residencias contemporáneas, espacios comerciales y mobiliario artesanal en madera sólida en Tegucigalpa, Copán y Choluteca.
+        </p>
 
-          <article class="method-col">
-            <span class="mono-kicker">Fase 02 · Ejecución Paralela</span>
-            <h3>Obra &amp; Taller Propio</h3>
-            <p>Mientras Arq. Tribu levanta la estructura y coordina instalaciones, el taller de Tribu Mobiliario fabrica cada pieza a la medida exacta del plano.</p>
-            <span class="method-deliverable">Entregable: Supervisión Directa</span>
-          </article>
-
-          <article class="method-col">
-            <span class="mono-kicker">Fase 03 · Culminación</span>
-            <h3>Entrega Llave en Mano</h3>
-            <p>Montaje final, calibración de iluminación y colocación de mobiliario en cualquier región de Honduras. Entrás a un espacio listo para vivirse.</p>
-            <span class="method-deliverable">Entregable: Obra &amp; Mobiliario Instalados</span>
-          </article>
+        <div class="hero-actions">
+          <a href="#divisiones" class="btn btn-outline-light">Explorar Divisiones</a>
+          <a href="visualizador.html" class="btn btn-brass">Diseñar mi Proyecto</a>
         </div>
       </div>
-    </section>
-
-    <!-- 05 · DIRECCIÓN & OFICIO (RETRATOS COMPLETOS DESFASADOS V1) -->
-    <section class="sec-marble" id="direccion">
-      <div class="container">
-        <div class="reveal">
-          <span class="mono-kicker">Dirección &amp; Oficio · 05</span>
-          <h2 class="display-serif">Dos miradas, un mismo <em>trazo</em>.</h2>
-          <p class="leaders-intro">
-            Detrás de cada plano y cada ensamble hay nombre, criterio y presencia directa en obra. La solidez de Tribu nace del equilibrio entre la escala arquitectónica y la sensibilidad artesanal.
-          </p>
-        </div>
-
-        <div class="leaders-grid">
-          <article class="leader-card reveal">
-            <div class="leader-portrait">
-              <img src="jorge-zelaya.png" alt="Arq. Jorge Zelaya — Director de Arq. Tribu Estudio" loading="lazy" />
-            </div>
-            <div class="leader-ledger">
-              <span class="mono-kicker">Arq. Tribu Estudio</span>
-              <span class="mono-muted">Arquitectura &amp; Obra</span>
-            </div>
-            <h3 class="leader-name">Arq. Jorge Zelaya</h3>
-            <span class="leader-role">Director de Arquitectura y Construcción</span>
-            <blockquote class="leader-quote">
-              “La buena arquitectura no compite con su entorno; ordena la luz, respeta la proporción y resiste el paso de las décadas.”
-            </blockquote>
-            <p class="leader-bio">
-              Al frente de la proyección arquitectónica y ejecución constructiva, Jorge dirige desde residencias de autor hasta desarrollos comerciales y corporativos llave en mano a nivel nacional.
-            </p>
-            <div>
-              <a href="https://wa.me/50431777094?text=Hola%20Arq.%20Jorge%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto%20arquitect%C3%B3nico%20con%20Tribu." target="_blank" rel="noopener" class="link-underline">
-                Consultar con Arq. Jorge →
-              </a>
-            </div>
-          </article>
-
-          <article class="leader-card is-staggered reveal d-1">
-            <div class="leader-portrait">
-              <img src="crista-corrales.jpg" alt="Crista Corrales — Directora de Tribu Mobiliario y Acabados" loading="lazy" />
-            </div>
-            <div class="leader-ledger">
-              <span class="mono-kicker">Tribu Mobiliario y Acabados</span>
-              <span class="mono-muted">Ebanistería &amp; Detalle</span>
-            </div>
-            <h3 class="leader-name">Crista Corrales</h3>
-            <span class="leader-role">Directora de Mobiliario y Acabados</span>
-            <blockquote class="leader-quote">
-              “Un espacio cobra vida cuando tocás sus superficies: la madera sólida, el ensamble preciso y la calidez de un acabado honesto.”
-            </blockquote>
-            <p class="leader-bio">
-              Al mando del taller de mobiliario y la curaduría interior, Crista traduce cada ambiente en piezas atemporales fabricadas a medida con maderas nobles, latón y acabados de galería.
-            </p>
-            <div>
-              <a href="https://wa.me/50433349767?text=Hola%20Crista%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20mobiliario%20y%20acabados%20de%20Tribu." target="_blank" rel="noopener" class="link-underline">
-                Consultar con Crista →
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · PORTAL SILENCIOSO AL ARCHIVO CON SUSURRO ATMOSFÉRICO (FONDOS BLINDADOS) -->
-    <section class="portal-section" id="portal">
-      <img src="hero-residencia.jpg" data-fallback="portada-arquitectura-jorge.jpg" alt="" class="portal-whisper-bg" id="whisperArq" aria-hidden="true" />
-      <img src="tribu-biblioteca-estar.jpg" data-fallback="portada-ebanisteria-crista.jpg" alt="" class="portal-whisper-bg" id="whisperMob" aria-hidden="true" />
-
-      <div class="container">
-        <div class="portal-split">
-          <div class="reveal">
-            <span class="mono-kicker">Sala de Colecciones · 06</span>
-            <h2 class="display-serif">Entrá al archivo completo de <em>Tribu</em>.</h2>
-            <p class="portal-desc">
-              Explorá nuestras obras arquitectónicas y piezas de mobiliario en formato monográfico, revisá especificaciones reales de materialidad y solicitá asesoría directa sin intermediarios.
-            </p>
-            <button type="button" class="link-underline" onclick="navigateView('catalogo', null, 'Sala de Colecciones · Honduras')">
-              Abrir Catálogo Dual Completo →
-            </button>
-          </div>
-
-          <div class="portal-stack reveal d-1">
-            <button type="button" class="portal-link-box"
-              onmouseenter="setWhisper('whisperArq', true)" onmouseleave="setWhisper('whisperArq', false)"
-              onclick="navigateView('catalogo', 'div-arquitectura', 'División 01 · Arq. Tribu Estudio')">
-              <div>
-                <span class="mono-kicker">División 01 · Arq. Jorge Zelaya</span>
-                <h3>Archivo de Arquitectura</h3>
-              </div>
-              <span class="portal-arrow">→</span>
-            </button>
-
-            <button type="button" class="portal-link-box"
-              onmouseenter="setWhisper('whisperMob', true)" onmouseleave="setWhisper('whisperMob', false)"
-              onclick="navigateView('catalogo', 'div-mobiliario', 'División 02 · Tribu Mobiliario')">
-              <div>
-                <span class="mono-kicker">División 02 · Crista Corrales</span>
-                <h3>Atelier de Materia &amp; Forma</h3>
-              </div>
-              <span class="portal-arrow">→</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ======================================================================
-       VISTA 2 · SALA DE COLECCIONES (CATÁLOGO DUAL COMPLETO)
-       ====================================================================== -->
-  <main id="view-catalogo" class="view-panel">
-
-    <!-- CABECERA ARQUITECTÓNICA LIMPIA V1 -->
-    <section class="catalog-hero">
-      <div class="container">
-        <div class="cat-hero-top reveal">
-          <div>
-            <span class="mono-kicker">Sala de Colecciones · Honduras</span>
-            <h1 class="display-serif">Obra &amp; <em>Materia</em></h1>
-            <p class="cat-hero-copy">
-              Un recorrido curado por nuestras obras arquitectónicas construidas, procesos reales en sitio y piezas de alta ebanistería fabricadas a medida. Tocá cualquier lámina para abrir su dossier completo y conversar directo con dirección.
-            </p>
-          </div>
-
-          <div class="cat-logo-frame">
-            <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" class="logo-gold" />
-            <span class="veil-sep"></span>
-            <img src="logo-tribu.png" alt="Tribu Mobiliario y Acabados" class="logo-gold" />
-          </div>
-        </div>
-
-        <div class="cat-filter-row reveal d-1">
-          <button type="button" class="cat-tab is-active" onclick="filterDivision('all', this)">Universo Completo (22)</button>
-          <button type="button" class="cat-tab" onclick="filterDivision('arq', this)">01 / Archivo Tribu — Arquitectura (13)</button>
-          <button type="button" class="cat-tab" onclick="filterDivision('mob', this)">02 / Atelier de Materia &amp; Forma (09)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIVISIÓN 01 · ARQUITECTURA -->
-    <div id="div-arquitectura" class="cat-division-block" data-div="arq">
-
-      <!-- FRANJA NEGRA DE BORDE A BORDE: DEL TRAZO A LA REALIDAD (ESTILO CASA MÓDENA V1) -->
-      <section class="trazo-band">
-        <div class="container">
-          <div class="section-head-split reveal" style="margin-bottom: 0;">
-            <div>
-              <span class="mono-kicker">Caso de Estudio · Del Trazo a la Realidad</span>
-              <h2 class="display-serif">Proyecto Casa <em>Módena</em></h2>
-            </div>
-            <p class="section-head-note" style="color: var(--ink-light-muted);">
-              Documentación real en tres tiempos: cómo la visión arquitectónica del plano inicial se materializa paso a paso en obra hasta la entrega final. Tocá cada etapa para abrir su ficha completa.
-            </p>
-          </div>
-
-          <div class="trazo-grid">
-            <article class="trazo-card reveal" onclick="openDossier('TRB-PROC-01')">
-              <div class="trazo-card-top">
-                <span class="mono-kicker">01 / La Idea</span>
-                <span class="mono-kicker" style="color: var(--ink-light-muted);">Anteproyecto</span>
-              </div>
-              <div class="trazo-img">
-                <img src="proceso-01-plano-render.jpg" alt="Anteproyecto y materialidad" loading="lazy" />
-              </div>
-              <h3>Anteproyecto &amp; Materialidad</h3>
-              <p>Estudio solar, proporción de vanos y curaduría física de piedras y maderas antes de iniciar movimiento de tierras.</p>
-            </article>
-
-            <article class="trazo-card reveal d-1" onclick="openDossier('TRB-PROC-02')">
-              <div class="trazo-card-top">
-                <span class="mono-kicker">02 / El Proceso</span>
-                <span class="mono-kicker" style="color: var(--ink-light-muted);">Obra Gris</span>
-              </div>
-              <div class="trazo-img">
-                <img src="proceso-02-obra-construccion.jpg" alt="Estructura y obra gris" loading="lazy" />
-              </div>
-              <h3>Estructura, Hormigón y Muros</h3>
-              <p>Levantamiento estructural en hormigón armado y ejecución de mampostería bajo supervisión arquitectónica directa.</p>
-            </article>
-
-            <article class="trazo-card reveal d-2" onclick="openDossier('TRB-PROC-03')">
-              <div class="trazo-card-top">
-                <span class="mono-kicker">03 / El Resultado</span>
-                <span class="mono-kicker" style="color: var(--ink-light-muted);">Entregado</span>
-              </div>
-              <div class="trazo-img">
-                <img src="proceso-03-obra-terminada.jpg" alt="Obra terminada y habitada" loading="lazy" />
-              </div>
-              <h3>Espacio Habitado &amp; Luz</h3>
-              <p>Entrega terminada con carpintería instalada, iluminación integrada y apertura limpia hacia el entorno natural.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ARCHIVO ARQUITECTÓNICO SOBRE BLANCO MÁRMOL CARRARA (10 OBRAS CON RITMO EDITORIAL) -->
-      <section class="sec-marble">
-        <div class="container">
-          <div class="section-head-split reveal">
-            <div>
-              <span class="mono-kicker">División 01 · Arq. Tribu Estudio</span>
-              <h2 class="display-serif">Archivo Tribu · <em>Arq. Jorge Zelaya</em></h2>
-            </div>
-            <p class="section-head-note">
-              Diez estudios y obras concebidas desde el clima, la luz natural y la permanencia de los materiales. Cada lámina abre su propio dossier técnico.
-            </p>
-          </div>
-
-          <div class="arq-stack">
-            <article class="arq-anchor reveal" onclick="openDossier('TRB-ARQ-01')">
-              <div class="arq-anchor-img">
-                <img src="arq-loft-doble-altura.jpg" alt="Residencia de Doble Altura" loading="lazy" />
-              </div>
-              <div>
-                <span class="mono-kicker">TRB-ARQ-01 · Obra Ancla</span>
-                <h3>Residencia de Doble Altura</h3>
-                <p>Un vacío central de doble altura ordena la vida doméstica y permite que la vegetación exterior entre sin filtros. Acero aparente, concreto pulido y carpintería en madera sólida construyen serenidad duradera.</p>
-                <span class="link-underline">Abrir Dossier Completo →</span>
-              </div>
-            </article>
-
-            <div class="arq-row-3">
-              <article class="gal-card reveal" onclick="openDossier('TRB-ARQ-02')">
-                <div class="gal-img r-4-3">
-                  <img src="arq-terraza-chimenea.jpg" alt="Terraza Social & Chimenea" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title" style="font-size: 1.58rem;">Terraza Social &amp; Chimenea</h3>
-                    <span class="work-code">TRB-ARQ-02</span>
-                  </div>
-                  <p class="work-meta-line">Piedra Natural y Encuentro Exterior</p>
-                </div>
-              </article>
-
-              <article class="gal-card reveal d-1" onclick="openDossier('TRB-ARQ-03')">
-                <div class="gal-img r-4-3">
-                  <img src="arq-galeria-piedra.jpg" alt="Galería en Piedra Natural" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title" style="font-size: 1.58rem;">Galería en Piedra Natural</h3>
-                    <span class="work-code">TRB-ARQ-03</span>
-                  </div>
-                  <p class="work-meta-line">Muros Minerales y Sombra Controlada</p>
-                </div>
-              </article>
-
-              <article class="gal-card reveal d-2" onclick="openDossier('TRB-ARQ-04')">
-                <div class="gal-img r-4-3">
-                  <img src="arq-cocina-jardin.jpg" alt="Pabellón Cocina & Jardín" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title" style="font-size: 1.58rem;">Pabellón Cocina &amp; Jardín</h3>
-                    <span class="work-code">TRB-ARQ-04</span>
-                  </div>
-                  <p class="work-meta-line">Transparencia e Integración Paisajística</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="arq-row-asym-1">
-              <article class="gal-card reveal" onclick="openDossier('TRB-ARQ-05')">
-                <div class="gal-img r-16-10">
-                  <img src="portada-arquitectura-jorge.jpg" data-fallback="hero-residencia.jpg" alt="Residencia Horizonte" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Residencia Horizonte</h3>
-                    <span class="work-code">TRB-ARQ-05</span>
-                  </div>
-                  <p class="work-meta-line">Voladizos Profundos · Concreto, Vidrio y Madera</p>
-                </div>
-              </article>
-
-              <article class="gal-card reveal d-1" onclick="openDossier('TRB-ARQ-06')">
-                <div class="gal-img r-4-5">
-                  <img src="casa-doble-altura-escalera.jpg" alt="Escalera Escultórica" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Escalera Escultórica</h3>
-                    <span class="work-code">TRB-ARQ-06</span>
-                  </div>
-                  <p class="work-meta-line">Circulación Vertical · Piedra Tallada y Acero</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="arq-row-2">
-              <article class="gal-card reveal" onclick="openDossier('TRB-ARQ-07')">
-                <div class="gal-img r-16-10">
-                  <img src="terraza-social-noche.jpg" alt="Terraza Social Nocturna" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Terraza Social Nocturna</h3>
-                    <span class="work-code">TRB-ARQ-07</span>
-                  </div>
-                  <p class="work-meta-line">Iluminación Arquitectónica y Calidez Exterior</p>
-                </div>
-              </article>
-
-              <article class="gal-card reveal d-1" onclick="openDossier('TRB-ARQ-08')">
-                <div class="gal-img r-16-10">
-                  <img src="terraza-social-piscina.jpg" alt="Pabellón & Piscina" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Pabellón &amp; Piscina</h3>
-                    <span class="work-code">TRB-ARQ-08</span>
-                  </div>
-                  <p class="work-meta-line">Arquitectura de Paisaje y Sombra Abierta</p>
-                </div>
-              </article>
-            </div>
-
-            <div class="arq-row-asym-2">
-              <article class="gal-card reveal" onclick="openDossier('TRB-ARQ-09')">
-                <div class="gal-img r-4-5">
-                  <img src="casa-doble-altura-detalle.jpg" alt="Encuentro Piedra & Madera" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Encuentro Piedra &amp; Madera</h3>
-                    <span class="work-code">TRB-ARQ-09</span>
-                  </div>
-                  <p class="work-meta-line">Detalle Constructivo y Aparejo Natural</p>
-                </div>
-              </article>
-
-              <article class="gal-card reveal d-1" onclick="openDossier('TRB-ARQ-10')">
-                <div class="gal-img r-16-10">
-                  <img src="residencia-jardin-interior.jpg" alt="Estar al Jardín Interior" loading="lazy" />
-                  <span class="work-hover-cue">Ver Dossier →</span>
-                </div>
-                <div class="work-ledger">
-                  <div class="work-title-row">
-                    <h3 class="work-title">Estar al Jardín Interior</h3>
-                    <span class="work-code">TRB-ARQ-10</span>
-                  </div>
-                  <p class="work-meta-line">Ventilación Cruzada y Luz Filtrada</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
+  </section>
 
-    <!-- DIVISIÓN 02 · EL TALLER & ATELIER DE MATERIA Y FORMA (CRISTA CORRALES) -->
-    <div id="div-mobiliario" class="cat-division-block" data-div="mob">
-
-      <!-- UMBRAL NEGRO PURO: EL TALLER & OFICIO -->
-      <section class="taller-band">
-        <div class="container">
-          <div class="taller-split">
-            <div class="film-window reveal" style="aspect-ratio: 16 / 10;">
-              <img src="tribu-detalle-madera.jpg" data-fallback="tribu-sala-listonados.jpg" alt="Oficio en madera sólida" class="film-poster" />
-              <video autoplay muted loop playsinline preload="auto">
-                <source src="video-taller-ebanisteria.mp4" type="video/mp4" />
-              </video>
-            </div>
-
-            <div class="reveal d-1">
-              <span class="mono-kicker">División 02 · Tribu Mobiliario y Acabados</span>
-              <h2 class="display-serif">El Taller &amp; <em>Oficio</em></h2>
-              <p class="taller-copy">
-                Dirigido por <strong style="color: var(--ink-light); font-weight: 400;">Crista Corrales</strong>. Cada pieza nace en maderas nobles seleccionadas veta a veta, con ensambles limpios y acabados táctiles concebidos para envejecer con carácter.
-              </p>
-              <a href="https://wa.me/50433349767?text=Hola%20Crista%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20para%20mobiliario%20y%20acabados%20de%20Tribu." target="_blank" rel="noopener" class="link-underline">
-                Agendar Cita con Crista →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ATELIER DE MATERIA & FORMA SOBRE BLANCO MÁRMOL -->
-      <section class="sec-marble">
-        <div class="container">
-          <div class="section-head-split reveal">
-            <div>
-              <span class="mono-kicker">División 02 · Crista Corrales</span>
-              <h2 class="display-serif">Atelier de <em>Materia &amp; Forma</em></h2>
-            </div>
-            <p class="section-head-note">
-              Piezas diseñadas y fabricadas a medida por colección. Deslizá el cursor sobre cada obra para apreciar su relación con el espacio real y abrí su ficha para revisar detalles constructivos y dimensiones.
-            </p>
-          </div>
-
-          <div class="col-filters reveal">
-            <button type="button" class="col-chip is-active" onclick="filterCollection('all', this)">Todas las Colecciones</button>
-            <button type="button" class="col-chip" onclick="filterCollection('comedores', this)">Comedores &amp; Mesas</button>
-            <button type="button" class="col-chip" onclick="filterCollection('estar', this)">Sillas, Butacas &amp; Estar</button>
-            <button type="button" class="col-chip" onclick="filterCollection('ebanisteria', this)">Consolas &amp; Ebanistería Fija</button>
-          </div>
-
-          <div class="col-group reveal" data-col="comedores">
-            <div class="col-head">
-              <h3>Colección 01 · Comedores &amp; Mesas de Autor</h3>
-              <p>Tableros de madera sólida y mesas ejecutivas con medidas a solicitud.</p>
-            </div>
-
-            <div class="furn-grid-3">
-              <article class="furn-card" onclick="openDossier('TRB-MOB-03')">
-                <div class="furn-stage ratio-wide is-cutout">
-                  <img src="mesa-comedor-guanacaste-desnudo.jpg" alt="Mesa Monolítica al desnudo" class="img-studio" loading="lazy" />
-                  <img src="mesa-comedor-guanacaste-espacio.jpg" alt="Mesa Monolítica en espacio" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Mesa Monolítica de Autor</h4>
-                    <span class="work-code">TRB-MOB-03</span>
-                  </div>
-                  <p class="furn-sub">Madera Sólida · Dos Acabados Disponibles</p>
-                  <div class="mini-swatches">
-                    <img src="mesa-comedor-guanacaste-detalle.jpg" data-fallback="mesa-comedor-guanacaste-espacio.jpg" alt="Guanacaste" class="mini-swatch-sq" />
-                    <img src="mesa-comedor-nogal-detalle.jpg" data-fallback="mesa-comedor-nogal-espacio.jpg" alt="Nogal" class="mini-swatch-sq" />
-                  </div>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-01')">
-                <div class="furn-stage ratio-wide">
-                  <img src="tribu-salon-corporativo.jpg" alt="Salón Corporativo de Autor" class="img-studio" loading="lazy" />
-                  <img src="tribu-cielo-laton.jpg" data-fallback="tribu-salon-corporativo.jpg" alt="Salón Corporativo detalle" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Salón Corporativo de Autor</h4>
-                    <span class="work-code">TRB-MOB-01</span>
-                  </div>
-                  <p class="furn-sub">Ebanistería Ejecutiva · Madera Noble y Herrería</p>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-06')">
-                <div class="furn-stage ratio-wide">
-                  <img src="mesa-comedor-nogal-espacio.jpg" alt="Mesa Comedor Nogal Curado" class="img-studio" loading="lazy" />
-                  <img src="mesa-comedor-nogal-detalle.jpg" data-fallback="mesa-comedor-nogal-espacio.jpg" alt="Detalle veta nogal" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Mesa Nogal Curado</h4>
-                    <span class="work-code">TRB-MOB-06</span>
-                  </div>
-                  <p class="furn-sub">Gran Formato · Acabado Satinado Mate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="col-group reveal" data-col="estar">
-            <div class="col-head">
-              <h3>Colección 02 · Sillas, Butacas &amp; Estar</h3>
-              <p>Ergonomía en madera torneada, textiles naturales y bibliotecas habitables.</p>
-            </div>
-
-            <div class="furn-grid-3">
-              <article class="furn-card" onclick="openDossier('TRB-MOB-04')">
-                <div class="furn-stage ratio-portrait is-cutout">
-                  <img src="butaca-autor-desnudo.jpg" alt="Butaca Escultórica al desnudo" class="img-studio" loading="lazy" />
-                  <img src="butaca-autor-espacio.jpg" data-fallback="butaca-autor-desnudo.jpg" alt="Butaca Escultórica en sala" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Butaca Escultórica Tribu</h4>
-                    <span class="work-code">TRB-MOB-04</span>
-                  </div>
-                  <p class="furn-sub">Estructura Torneada · Tapicería Natural</p>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-05')">
-                <div class="furn-stage ratio-portrait">
-                  <img src="tribu-biblioteca-estar.jpg" alt="Biblioteca de Estar" class="img-studio" loading="lazy" />
-                  <img src="portada-ebanisteria-crista.jpg" data-fallback="tribu-sala-listonados.jpg" alt="Ambiente interior Tribu" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Biblioteca de Estar</h4>
-                    <span class="work-code">TRB-MOB-05</span>
-                  </div>
-                  <p class="furn-sub">Madera Sólida de Piso a Cielo</p>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-09')">
-                <div class="furn-stage ratio-portrait">
-                  <img src="tribu-detalle-madera.jpg" data-fallback="tribu-sala-listonados.jpg" alt="Estudio de Veta y Ensamble" class="img-studio" loading="lazy" />
-                  <img src="butaca-autor-detalle.jpg" data-fallback="tribu-detalle-madera.jpg" alt="Detalle curvo de madera" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Ensamble &amp; Veta de Taller</h4>
-                    <span class="work-code">TRB-MOB-09</span>
-                  </div>
-                  <p class="furn-sub">Uniones Limpias · Acabado a Mano</p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="col-group reveal" data-col="ebanisteria">
-            <div class="col-head">
-              <h3>Colección 03 · Consolas &amp; Ebanistería Fija</h3>
-              <p>Piezas de apoyo, muros listonados y plafones arquitectónicos con latón.</p>
-            </div>
-
-            <div class="furn-grid-3">
-              <article class="furn-card" onclick="openDossier('TRB-MOB-07')">
-                <div class="furn-stage ratio-wide is-cutout">
-                  <img src="credenza-listonada-desnudo.jpg" alt="Credenza Listonada al desnudo" class="img-studio" loading="lazy" />
-                  <img src="credenza-listonada-espacio.jpg" alt="Credenza Listonada en espacio" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Credenza Listonada</h4>
-                    <span class="work-code">TRB-MOB-07</span>
-                  </div>
-                  <p class="furn-sub">Frente Acanalado · Herraje Oculto</p>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-02')">
-                <div class="furn-stage ratio-wide">
-                  <img src="tribu-sala-listonados.jpg" alt="Sala de Listonados & Atmósfera" class="img-studio" loading="lazy" />
-                  <img src="credenza-listonada-espacio.jpg" alt="Detalle de madera listonada" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Sala de Listonados &amp; Atmósfera</h4>
-                    <span class="work-code">TRB-MOB-02</span>
-                  </div>
-                  <p class="furn-sub">Revestimiento Vertical · Interiorismo Integral</p>
-                </div>
-              </article>
-
-              <article class="furn-card" onclick="openDossier('TRB-MOB-08')">
-                <div class="furn-stage ratio-wide">
-                  <img src="tribu-cielo-laton.jpg" data-fallback="tribu-salon-corporativo.jpg" alt="Cielo & Latón" class="img-studio" loading="lazy" />
-                  <img src="tribu-salon-corporativo.jpg" alt="Espacio completo" class="img-room" loading="lazy" />
-                </div>
-                <div class="furn-meta">
-                  <div class="furn-title-row">
-                    <h4>Cielo Arquitectónico &amp; Latón</h4>
-                    <span class="work-code">TRB-MOB-08</span>
-                  </div>
-                  <p class="furn-sub">Plafón en Madera Noble y Perfiles de Latón</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- ======================================================================
-       PIE DE PÁGINA GLOBAL
-       ====================================================================== -->
-  <footer class="site-footer">
+  <!-- 02. MANIFIESTO, MISIÓN Y VISIÓN -->
+  <section class="section-stone" id="firma">
     <div class="container">
-      <div class="footer-grid">
+      <div class="manifesto-header">
+        <div class="reveal">
+          <span class="eyebrow eyebrow-dark">Nuestra Esencia</span>
+          <h2 class="serif-title manifesto-heading">
+            No diseñamos proyectos para hoy; creamos espacios vigentes dentro de 25 años.
+          </h2>
+        </div>
+
+        <div class="manifesto-copy reveal delay-1">
+          <p>
+            Nacimos bajo una convicción clara: la verdadera diferencia en cualquier obra reside en la intención detrás de cada línea, cada textura y cada ensamble. Integramos en una misma casa matriz el rigor estructural de la arquitectura y la calidez irrepetible de la ebanistería hecha a medida.
+          </p>
+          <p>
+            Desde desarrollos residenciales y locales comerciales hasta revestimientos corporativos y piezas únicas para el hogar, acompañamos a cada cliente desde el primer plano y la asesoría bancaria hasta la entrega llave en mano.
+          </p>
+        </div>
+      </div>
+
+      <div class="metrics-strip reveal">
+        <div class="metric-item">
+          <strong>+10 Años</strong>
+          <span>Trayectoria en Diseño y Construcción</span>
+        </div>
+        <div class="metric-item">
+          <strong>2 Divisiones</strong>
+          <span>Ingeniería Arquitectónica & Alta Ebanistería</span>
+        </div>
+        <div class="metric-item">
+          <strong>3 Ciudades</strong>
+          <span>Tegucigalpa • Copán • Choluteca</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal">
+          <span class="pillar-num">01 / Misión</span>
+          <h3>Arquitectura con Intención</h3>
+          <p>
+            Transformar terrenos, residencias y marcas comerciales en espacios funcionales, luminosos y atemporales mediante materiales nobles, planificación precisa y ejecución transparente.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal delay-1">
+          <span class="pillar-num">02 / Visión</span>
+          <h3>Referente de Diseño Integral</h3>
+          <p>
+            Consolidarnos como la firma hondureña de referencia donde la arquitectura contemporánea y el mobiliario artesanal dialogan con estándares estéticos internacionales.
+          </p>
+        </article>
+
+        <article class="pillar-card reveal delay-2">
+          <span class="pillar-num">03 / Materialidad</span>
+          <h3>Oficio y Permanencia</h3>
+          <p>
+            Piedra natural, concreto aparente, acero negro, mármol y maderas seleccionadas trabajadas pieza por pieza para garantizar durabilidad generacional.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. LAS DOS DIVISIONES (EQUILIBRIO 50/50) -->
+  <section class="section-espresso" id="divisiones">
+    <div class="container">
+      <div class="section-intro-center reveal">
+        <span class="eyebrow">Dos Firmas, Un Mismo Estándar</span>
+        <h2 class="serif-title">Especialización Arquitectónica & Artesanal</h2>
+        <p>
+          Operamos mediante dos departamentos especializados que pueden contratarse de forma independiente o integrarse en un proyecto completo llave en mano.
+        </p>
+      </div>
+
+      <div class="divisions-split">
+        <!-- ALA 1: ARQ. TRIBU ESTUDIO (JORGE ZELAYA) -->
+        <article class="division-card reveal">
+          <div class="division-media">
+            <img src="arq-terraza-chimenea.jpg" alt="Arquitectura Contemporánea Arq. Tribu Estudio" />
+            <span class="division-badge">Arquitectura & Obra Civil</span>
+          </div>
+
+          <div class="division-body">
+            <div class="division-logo-box">
+              <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" />
+            </div>
+            <span class="division-lead">Dirección: Arq. Jorge Zelaya</span>
+            <h3>Diseño Arquitectónico y Construcción</h3>
+            <p class="division-desc">
+              Desarrollo integral de residencias de autor, plazas y locales comerciales, oficinas corporativas que proyectan identidad de marca y unidades habitacionales modulares escalables.
+            </p>
+
+            <ul class="division-list">
+              <li>Diseño arquitectónico y juego completo de planos constructivos</li>
+              <li>Vivienda modular desde 60 m² preparada para segundas fases</li>
+              <li>Construcción de obra civil, remodelaciones y locales comerciales</li>
+              <li>Gestión de permisos de construcción y asesoría bancaria</li>
+            </ul>
+
+            <div class="division-actions">
+              <a href="catalogo.html#arquitectura" class="btn btn-brass">Ver Modelos Arquitectónicos</a>
+              <a href="#citas" class="btn btn-outline-light">Agendar Cita</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ALA 2: TRIBU MOBILIARIO Y ACABADOS (CRISTA CORRALES) -->
+        <article class="division-card reveal delay-1">
+          <div class="division-media">
+            <img src="tribu-sala-listonados.jpg" alt="Tribu Mobiliario y Revestimientos de Madera" />
+            <span class="division-badge">Mobiliario & Interiorismo</span>
+          </div>
+
+          <div class="division-body">
+            <div class="division-logo-box">
+              <img src="logo-tribu.png" alt="Tribu Mobiliario y Acabados" />
+            </div>
+            <span class="division-lead">Dirección Creativa: Crista Corrales</span>
+            <h3>Ebanistería de Autor y Acabados</h3>
+            <p class="division-desc">
+              Creación de piezas personalizadas en madera sólida, paredes y cielos de listonados arquitectónicos con iluminación LED indirecta, cocinas, bares y equipamiento comercial.
+            </p>
+
+            <ul class="division-list">
+              <li>Mobiliario residencial y corporativo fabricado 100% a medida</li>
+              <li>Listonados arquitectónicos, bibliotecas reticulares y cielos LED</li>
+              <li>Proyectos hoteleros y corporativos (Edificio Atlas, Holiday Inn)</li>
+              <li>Planes de extrafinanciamiento disponibles para tu proyecto</li>
+            </ul>
+
+            <div class="division-actions">
+              <a href="visualizador.html" class="btn btn-brass">Configurar mi Mueble</a>
+              <a href="catalogo.html#mobiliario" class="btn btn-outline-light">Catálogo de Piezas</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. PORTAFOLIO DE PROYECTOS, DISEÑOS Y ACABADOS -->
+  <section class="section-stone" id="obras">
+    <div class="container">
+      <div class="portfolio-top reveal">
+        <div>
+          <span class="eyebrow eyebrow-dark">Portafolio Seleccionado</span>
+          <h2 class="serif-title">Proyectos, Diseños & Acabados</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="arquitectura">Arquitectura & Espacios</button>
+          <button class="filter-btn" data-filter="mobiliario">Mobiliario & Madera</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- 1. Arquitectura: Galería en Piedra y Madera -->
+        <article class="work-card reveal" data-category="arquitectura" data-title="Galería Exterior en Piedra, Madera & Acero" data-div="Arq. Tribu Estudio" data-desc="Transición fluida entre interior y jardín mediante columnas de acero negro, muros de piedra natural, cielos entablillados de madera cálida y terrazas escalonadas.">
+          <div class="work-img-wrap">
+            <img src="arq-galeria-piedra.jpg" alt="Galería Exterior en Piedra y Madera" />
+            <span class="work-tag">Arquitectura Residencial</span>
+          </div>
+          <div class="work-info">
+            <span>Arq. Tribu Estudio</span>
+            <h3>Galería en Piedra & Madera</h3>
+            <p>Piedra natural, cielo entablillado y estructura en acero negro.</p>
+          </div>
+        </article>
+
+        <!-- 2. Mobiliario: Cielo Listonado & Latón -->
+        <article class="work-card reveal delay-1" data-category="mobiliario" data-title="Plafón de Listonados con Luz LED & Latón" data-div="Tribu Mobiliario & Acabados" data-desc="Cielo falso arquitectónico fabricado en duela de madera sólida con foseado de iluminación cálida indirecta y luminarias cónicas en latón cepillado sobre mármol.">
+          <div class="work-img-wrap">
+            <img src="tribu-cielo-laton.jpg" alt="Cielo Listonado con Luz LED" />
+            <span class="work-tag">Acabados Arquitectónicos</span>
+          </div>
+          <div class="work-info">
+            <span>Tribu Mobiliario</span>
+            <h3>Cielo Listonado & Iluminación LED</h3>
+            <p>Madera sólida con foseado perimetral cálido y detalles en latón.</p>
+          </div>
+        </article>
+
+        <!-- 3. Arquitectura: Loft a Doble Altura -->
+        <article class="work-card reveal delay-2" data-category="arquitectura" data-title="Residencia Loft a Doble Altura & Mezanine" data-div="Arq. Tribu Estudio" data-desc="Diseño espacial de doble altura con ventanales reticulados de piso a techo, escalera escultórica en concreto y mezanine privado revestido en madera.">
+          <div class="work-img-wrap">
+            <img src="arq-loft-doble-altura.jpg" alt="Loft a Doble Altura en Concreto y Madera" />
+            <span class="work-tag">Diseño Espacial</span>
+          </div>
+          <div class="work-info">
+            <span>Arq. Tribu Estudio</span>
+            <h3>Loft Contemporáneo a Doble Altura</h3>
+            <p>Concreto pulido, cancelería negra y mezanine en madera.</p>
+          </div>
+        </article>
+
+        <!-- 4. Mobiliario: Salón Social & Estantería -->
+        <article class="work-card reveal" data-category="mobiliario" data-title="Salón Social & Estantería de Piso a Techo" data-div="Tribu Mobiliario & Acabados" data-desc="Equipamiento integral de área social con librería modular en madera natural, muros en acabado cemento pulido y mobiliario lounge tapizado.">
+          <div class="work-img-wrap">
+            <img src="tribu-salon-corporativo.jpg" alt="Salón Social y Estantería de Madera" />
+            <span class="work-tag">Interiorismo & Lounge</span>
+          </div>
+          <div class="work-info">
+            <span>Tribu Mobiliario</span>
+            <h3>Salón Social & Librería de Autor</h3>
+            <p>Carpintería arquitectónica de piso a techo y mobiliario lounge.</p>
+          </div>
+        </article>
+
+        <!-- 5. Arquitectura: Cocina & Patio Interior -->
+        <article class="work-card reveal delay-1" data-category="arquitectura" data-title="Cocina Integral & Patio Tropical Acristalado" data-div="Arq. Tribu & Tribu Mobiliario" data-desc="Integración total entre cocina en madera cálida, isla monolítica de piedra y comedor artesanal abierto hacia un patio interior ajardinado.">
+          <div class="work-img-wrap">
+            <img src="arq-cocina-jardin.jpg" alt="Cocina y Comedor junto a Jardín Interior" />
+            <span class="work-tag">Proyecto Integral</span>
+          </div>
+          <div class="work-info">
+            <span>Proyecto Integral</span>
+            <h3>Cocina & Patio Interior</h3>
+            <p>Conexión interior-exterior con carpintería minimalista en madera.</p>
+          </div>
+        </article>
+
+        <!-- 6. Mobiliario: Detalle Artesanal Madera y Concreto -->
+        <article class="work-card reveal delay-2" data-category="mobiliario" data-title="Ensamble Artesanal: Madera Sólida & Concreto" data-div="Tribu Mobiliario & Acabados" data-desc="Detalle constructivo de barra revestida en duela vertical de madera natural seleccionada con veta continua bajo cubierta de concreto pulido.">
+          <div class="work-img-wrap">
+            <img src="tribu-detalle-madera.jpg" alt="Detalle Madera Sólida y Concreto" />
+            <span class="work-tag">Oficio Artesanal</span>
+          </div>
+          <div class="work-info">
+            <span>Tribu Mobiliario</span>
+            <h3>Detalle en Madera Sólida & Concreto</h3>
+            <p>Precisión en veta natural y contraste de materiales nobles.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. DIRECCIÓN Y LIDERAZGO -->
+  <section class="leadership-section" id="liderazgo">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow eyebrow-dark">Dirección & Liderazgo</span>
+        <h2 class="serif-title manifesto-heading">Dos visiones complementarias al frente de cada obra.</h2>
+      </div>
+
+      <div class="leaders-grid">
+        <!-- ARQ. JORGE ZELAYA -->
+        <article class="leader-card reveal">
+          <div class="leader-photo">
+            <img src="jorge-zelaya.png" alt="Arq. Jorge Zelaya — Fundador de Arq. Tribu Estudio" />
+          </div>
+          <div class="leader-bio">
+            <span class="leader-role">Fundador & Director de Arquitectura • Arq. Tribu Estudio</span>
+            <h3>Arq. Jorge Zelaya</h3>
+            <p>
+              Con más de una década liderando proyectos residenciales, comerciales y corporativos en Honduras, dirige la conceptualización arquitectónica, el desarrollo de planos constructivos y la ejecución estructural de cada obra.
+            </p>
+            <blockquote class="leader-quote">
+              “La verdadera diferencia está en los detalles: diseñamos espacios que seguirán funcionando y emocionando dentro de 25 años.”
+            </blockquote>
+          </div>
+        </article>
+
+        <!-- CRISTA CORRALES -->
+        <article class="leader-card reveal delay-1">
+          <div class="leader-photo">
+            <img src="crista-corrales.jpg" alt="Crista Corrales — Directora Creativa de Tribu" />
+          </div>
+          <div class="leader-bio">
+            <span class="leader-role">Directora Creativa & Mobiliario • Tribu</span>
+            <h3>Crista Corrales</h3>
+            <p>
+              Al frente de la división de mobiliario y acabados interiores, traduce la personalidad de cada cliente en piezas de madera sólida, listonados arquitectónicos y atmósferas cálidas donde la proporción y el oficio artesanal son protagonistas.
+            </p>
+            <blockquote class="leader-quote">
+              “En Tribu no solo fabricamos muebles; creamos piezas con alma que acompañan historias por generaciones.”
+            </blockquote>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. PUENTE AL ECOSISTEMA DIGITAL & PROTOCOLO OFICIAL DE CITAS -->
+  <section class="ecosystem-bridge" id="citas">
+    <div class="container">
+      <div class="bridge-grid">
+        <!-- INVITACIÓN AL ECOSISTEMA DIGITAL -->
+        <div class="bridge-box highlight reveal">
+          <div>
+            <span class="eyebrow">Experiencia Digital Interactiva</span>
+            <h3 class="serif-title">Lo imaginas, lo creamos.</h3>
+            <p>
+              Explorá nuestras colecciones listas para cotizar en el Catálogo Dual o ingresá al <strong>Tribu Visualization Center</strong> para configurar en tiempo real las dimensiones, maderas y acabados de tu próximo proyecto antes de tu asesoría personalizada.
+            </p>
+          </div>
+
+          <div class="division-actions">
+            <a href="visualizador.html" class="btn btn-brass">Abrir Visualization Center</a>
+            <a href="catalogo.html" class="btn btn-outline-light">Explorar Catálogo Dual</a>
+          </div>
+        </div>
+
+        <!-- PROTOCOLO OFICIAL DE CITAS Y FINANCIAMIENTO -->
+        <div class="bridge-box reveal delay-1">
+          <div>
+            <span class="eyebrow">Atención Personalizada</span>
+            <h3 class="serif-title">Citas & Asesoría de Proyectos</h3>
+
+            <div class="protocol-list">
+              <div class="protocol-item">
+                <strong>Arq. Tribu Estudio (Obra y Diseño)</strong>
+                <span>Cita previa con el Arq. Jorge Zelaya con mínimo 3 días de anticipación. El valor de la propuesta se deduce del costo total al realizar el proyecto. Tel: +504 3177-7094.</span>
+              </div>
+
+              <div class="protocol-item">
+                <strong>Tribu Mobiliario & Acabados</strong>
+                <span>Cotizaciones a medida, visitas técnicas y opciones de extrafinanciamiento. Tel: +504 3334-9767 • tribuhn@outlook.com</span>
+              </div>
+
+              <div class="protocol-item">
+                <strong>Respaldo Financiero & Permisos</strong>
+                <span>Acompañamiento en permisos de construcción y asesoría directa con bancos locales para financiamiento de vivienda modular y obra civil.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
         <div>
           <div class="footer-logos">
-            <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" class="logo-gold" />
-            <img src="logo-tribu.png" alt="Tribu Mobiliario y Acabados" class="logo-gold" />
+            <img src="logo-arq-tribu.png" alt="Arq. Tribu Estudio" />
+            <img src="logo-tribu.png" alt="Tribu Mobiliario" />
           </div>
-          <p class="footer-desc">
-            Arquitectura de autor y alta ebanistería concebidas como una sola disciplina. Proyectos llave en mano con cobertura en toda Honduras.
+          <p style="font-size: 0.9rem; max-width: 38ch;">
+            Arquitectura contemporánea, construcción integral y ebanistería artesanal de autor en Tegucigalpa, Copán y Choluteca, Honduras.
           </p>
         </div>
 
-        <div class="footer-col">
-          <h4>Contacto Directo</h4>
-          <ul class="footer-list">
-            <li><a href="https://wa.me/50431777094" target="_blank" rel="noopener">Arq. Tribu · +504 3177-7094</a></li>
-            <li><a href="https://wa.me/50433349767" target="_blank" rel="noopener">Mobiliario · +504 3334-9767</a></li>
-            <li><a href="mailto:tribuhn@outlook.com">tribuhn@outlook.com</a></li>
+        <div>
+          <h4>Ecosistema Digital</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">01. La Firma Corporativa</a></li>
+            <li><a href="catalogo.html">02. Catálogo Dual (Obras & Muebles)</a></li>
+            <li><a href="visualizador.html">03. Tribu Visualization Center</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Cobertura Nacional</h4>
-          <ul class="footer-list">
-            <li>Tegucigalpa · Base Central</li>
-            <li>Roatán · Tela · Copán · Choluteca</li>
-            <li><a href="#colecciones" onclick="navigateView('catalogo', null, 'Sala de Colecciones · Honduras'); return false;">Ir a Sala de Colecciones →</a></li>
+        <div>
+          <h4>Contacto Directo</h4>
+          <ul class="footer-links">
+            <li>Arquitectura: +504 3177-7094</li>
+            <li>Mobiliario: +504 3334-9767</li>
+            <li>Correo: tribuhn@outlook.com</li>
+            <li>Instagram: @arq.tribu • @tribu_hn</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Arq. Tribu Estudio &amp; Tribu Mobiliario y Acabados</span>
-        <span>Arquitectura Digital por <strong style="color: var(--gold); font-weight: 400;">Vanguard Digital Systems</strong></span>
+        <span>© 2026 ARQ. TRIBU ESTUDIO & TRIBU MOBILIARIO. Todos los derechos reservados.</span>
+        <span class="vanguard-credit">Arquitectura Digital por <span>Vanguard Digital Systems</span></span>
       </div>
     </div>
   </footer>
 
-  <!-- ======================================================================
-       DOSSIER / FICHA TÉCNICA DE PANTALLA COMPLETA (POLIFORM + CARL HANSEN)
-       ====================================================================== -->
-  <div class="dossier-overlay theme-light" id="dossierModal" role="dialog" aria-modal="true">
-    <div class="dossier-topbar">
-      <span class="dossier-code" id="dCode">TRB-00</span>
-      <button type="button" class="dossier-close" onclick="closeDossier()">Cerrar [ESC]</button>
+  <!-- MODAL LIGHTBOX PARA INSPECCIONAR PROYECTOS -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-details">
+        <span class="eyebrow" id="lightboxDiv" style="margin-bottom: 0.75rem;"></span>
+        <h3 class="serif-title" id="lightboxTitle" style="font-size: 2rem; margin-bottom: 1rem;"></h3>
+        <p id="lightboxDesc" style="color: var(--light-muted); font-size: 0.95rem; margin-bottom: 1.75rem;"></p>
+        <a href="visualizador.html" class="btn btn-brass">Cotizar Proyecto Similar</a>
+      </div>
     </div>
-
-    <div class="dossier-body" id="dossierBody">
-      <aside class="dossier-info">
-        <span class="dossier-div" id="dDiv">División</span>
-        <h2 class="dossier-title" id="dTitle">Título</h2>
-        <p class="dossier-story" id="dStory"></p>
-
-        <div class="banda-swatches" id="dSwatchesBox" style="display:none;">
-          <span class="banda-label">Acabado seleccionado: <strong id="dActiveFinish">Guanacaste Natural</strong></span>
-          <div class="banda-grid" id="dSwatchesGrid"></div>
-        </div>
-
-        <div class="dossier-specs" id="dSpecs"></div>
-
-        <a href="#" target="_blank" rel="noopener" class="dossier-cta" id="dCta">Hablar con Dirección →</a>
-        <p class="dossier-subnote">Atención directa por WhatsApp con el área responsable.</p>
-      </aside>
-
-      <div class="dossier-gallery" id="dGallery"></div>
-    </div>
-
-    <section class="dossier-related" id="dRelatedWrap">
-      <span class="mono-kicker" style="color: var(--d-gold);">Seguir Explorando</span>
-      <div class="related-grid" id="dRelatedGrid"></div>
-    </section>
-  </div>
-
-  <!-- ZOOM PURO DE FOTOGRAFÍA -->
-  <div class="zoom-box" id="zoomBox" onclick="closeZoom()">
-    <button type="button" class="zoom-close">Cerrar [ESC]</button>
-    <img src="" alt="Fotografía ampliada" id="zoomImg" />
   </div>
 
   <script>
-    /* ========================================================================
-       1. ARCHIVO COMPLETO DE 22 FICHAS TÉCNICAS DEDICADAS (CERO REPETIDAS)
-       ======================================================================== */
-    const DOSSIERS = {
-      'TRB-ARQ-01': {
-        code: 'TRB-ARQ-01', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Residencial',
-        title: 'Residencia de Doble Altura',
-        story: 'Proyectada alrededor de un vacío central que captura la luz natural durante toda la jornada. Acero aparente, muros minerales y ventanales de piso a cielo disuelven la frontera entre la sala familiar y la vegetación exterior.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Acero estructural, vidrio y madera sólida'],
-          ['Alcance', 'Diseño arquitectónico y obra integral'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'arq-loft-doble-altura.jpg', cap: 'Espacio social principal de doble altura y entrada de luz cenital.' },
-          { src: 'casa-doble-altura-fachada.jpg', cap: 'Volumetría exterior en concreto aparente, piedra y madera cálida.' },
-          { src: 'casa-doble-altura-escalera.jpg', cap: 'Escalera escultórica interior en piedra y acero.' }
-        ],
-        related: ['TRB-ARQ-06', 'TRB-ARQ-02', 'TRB-MOB-01']
-      },
-      'TRB-ARQ-02': {
-        code: 'TRB-ARQ-02', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Arquitectura Exterior',
-        title: 'Terraza Social & Chimenea',
-        story: 'Un volumen de piedra natural ancla el hogar central de fuego y articula la transición entre la residencia y el jardín. Concebida para extender la vida familiar al aire libre con protección solar y ventilación cruzada.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Piedra natural, concreto y madera'],
-          ['Alcance', 'Arquitectura exterior y paisajismo'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'arq-terraza-chimenea.jpg', cap: 'Hogar central de fuego como eje de convivencia exterior.' },
-          { src: 'terraza-social-noche.jpg', cap: 'Iluminación arquitectónica nocturna de baja intensidad.' },
-          { src: 'terraza-social-piscina.jpg', cap: 'Continuidad hacia pérgola y área de piscina.' }
-        ],
-        related: ['TRB-ARQ-07', 'TRB-ARQ-08', 'TRB-ARQ-03']
-      },
-      'TRB-ARQ-03': {
-        code: 'TRB-ARQ-03', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Materialidad',
-        title: 'Galería en Piedra Natural',
-        story: 'Recorrido arquitectónico marcado por muros de textura mineral honesta y control de sombra natural, proyectado para ofrecer frescura térmica y permanencia frente al paso del tiempo.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Piedra natural labrada y revestimientos minerales'],
-          ['Alcance', 'Diseño arquitectónico y acabados'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'arq-galeria-piedra.jpg', cap: 'Perspectiva principal con sombra rasante sobre muro pétreo.' },
-          { src: 'casa-doble-altura-detalle.jpg', cap: 'Encuentro constructivo entre mampostería de piedra y madera.' }
-        ],
-        related: ['TRB-ARQ-09', 'TRB-ARQ-04', 'TRB-ARQ-02']
-      },
-      'TRB-ARQ-04': {
-        code: 'TRB-ARQ-04', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Integración Interior',
-        title: 'Pabellón Cocina & Jardín',
-        story: 'La cocina deja de ser un cuarto cerrado para abrirse de par en par hacia el patio arbolado mediante cancelería corrediza oculta, integrando isla monolítica y madera cálida en un solo horizonte.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Piedra sinterizada, madera y ventanería'],
-          ['Alcance', 'Arquitectura e interiorismo llave en mano'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'arq-cocina-jardin.jpg', cap: 'Apertura total entre la isla central y el jardín lateral.' },
-          { src: 'residencia-jardin-interior.jpg', cap: 'Continuidad visual hacia la sala de estar.' }
-        ],
-        related: ['TRB-ARQ-10', 'TRB-ARQ-01', 'TRB-MOB-03']
-      },
-      'TRB-ARQ-05': {
-        code: 'TRB-ARQ-05', layout: 'poliform', theme: 'dark',
-        division: 'Arq. Tribu Estudio · Residencia Integral',
-        title: 'Residencia Horizonte',
-        story: 'Volumetría horizontal con voladizos generosos que protegen del sol tropical durante el mediodía y revelan al atardecer la calidez interior de la madera a través de grandes planos de vidrio.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Concreto aparente, madera y vidrio solar'],
-          ['Alcance', 'Anteproyecto, construcción y entrega'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'portada-arquitectura-jorge.jpg', fb: 'hero-residencia.jpg', cap: 'Fachada principal iluminada al atardecer.' },
-          { src: 'hero-residencia.jpg', fb: 'arq-loft-doble-altura.jpg', cap: 'Relación de niveles y transparencia estructural.' },
-          { src: 'casa-doble-altura-fachada.jpg', cap: 'Lectura diurna de aleros y mampostería.' }
-        ],
-        related: ['TRB-ARQ-01', 'TRB-ARQ-07', 'TRB-PROC-03']
-      },
-      'TRB-ARQ-06': {
-        code: 'TRB-ARQ-06', layout: 'poliform', theme: 'dark',
-        division: 'Arq. Tribu Estudio · Circulación Escultórica',
-        title: 'Escalera Escultórica',
-        story: 'Concepción monolítica de la circulación vertical: peldaños macizos de textura pétrea dialogan con muros de cemento bruñido, pasamanos de acero fino y una línea discreta de luz rasante que acompaña el recorrido.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Piedra tallada, concreto mineral y acero'],
-          ['Alcance', 'Diseño espacial y ejecución estructural'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'casa-doble-altura-escalera.jpg', cap: 'Vista frontal de la escalera monolítica y luz integrada en muro.' },
-          { src: 'arq-loft-doble-altura.jpg', cap: 'Integración con el volumen principal de doble altura.' }
-        ],
-        related: ['TRB-ARQ-01', 'TRB-ARQ-09', 'TRB-ARQ-05']
-      },
-      'TRB-ARQ-07': {
-        code: 'TRB-ARQ-07', layout: 'poliform', theme: 'dark',
-        division: 'Arq. Tribu Estudio · Atmósfera Nocturna',
-        title: 'Terraza Social Nocturna',
-        story: 'Estudio de iluminación arquitectónica pensado para que la arquitectura descanse de noche sin deslumbramiento, acentuando la textura de la madera en cielos y el contorno del mobiliario exterior.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Madera exterior, piedra y luminaria oculta'],
-          ['Alcance', 'Arquitectura exterior e iluminación'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'terraza-social-noche.jpg', cap: 'Escena nocturna de terraza techada y jardín.' },
-          { src: 'arq-terraza-chimenea.jpg', cap: 'Vista diurna del eje de chimenea.' }
-        ],
-        related: ['TRB-ARQ-02', 'TRB-ARQ-08', 'TRB-ARQ-05']
-      },
-      'TRB-ARQ-08': {
-        code: 'TRB-ARQ-08', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Paisaje & Agua',
-        title: 'Pabellón & Piscina',
-        story: 'Área recreativa proyectada como una extensión serena de la vivienda, donde la cubierta de madera crea sombra respirable junto al espejo de agua y el perímetro verde.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Pérgola en madera tratada, piedra y agua'],
-          ['Alcance', 'Diseño integral exterior y obra civil'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'terraza-social-piscina.jpg', cap: 'Pabellón abierto hacia el espejo de agua.' },
-          { src: 'terraza-social-noche.jpg', cap: 'Comportamiento lumínico al caer la tarde.' }
-        ],
-        related: ['TRB-ARQ-02', 'TRB-ARQ-07', 'TRB-ARQ-10']
-      },
-      'TRB-ARQ-09': {
-        code: 'TRB-ARQ-09', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Detalle Constructivo',
-        title: 'Encuentro Piedra & Madera',
-        story: 'La calidad de una obra se mide en sus encuentros. Aquí, la mampostería de piedra local recibe las vigas de madera sólida mediante anclajes limpios que revelan la lógica estructural sin ornamentos artificiales.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Mampostería de piedra natural y vigas sólidas'],
-          ['Alcance', 'Detalle arquitectónico y supervisión en sitio'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'casa-doble-altura-detalle.jpg', cap: 'Encuentro directo entre muro de piedra y estructura de cubierta.' },
-          { src: 'arq-galeria-piedra.jpg', cap: 'Continuidad de la paleta mineral en el acceso.' }
-        ],
-        related: ['TRB-ARQ-03', 'TRB-ARQ-06', 'TRB-MOB-09']
-      },
-      'TRB-ARQ-10': {
-        code: 'TRB-ARQ-10', layout: 'poliform', theme: 'light',
-        division: 'Arq. Tribu Estudio · Estar & Jardín',
-        title: 'Estar al Jardín Interior',
-        story: 'Sala proyectada en torno a un jardín central que introduce aire fresco, calma acústica y luz filtrada durante todo el día, integrando arquitectura y mobiliario bajo un mismo criterio sereno.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Dirección Técnica', 'Arq. Jorge Zelaya'],
-          ['Materialidad', 'Vidrio perimetral, piso pétreo y madera'],
-          ['Alcance', 'Arquitectura residencial llave en mano'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'residencia-jardin-interior.jpg', cap: 'Sala abierta con vistas directas al jardín interior.' },
-          { src: 'arq-cocina-jardin.jpg', cap: 'Relación contigua con el pabellón de cocina.' }
-        ],
-        related: ['TRB-ARQ-04', 'TRB-ARQ-01', 'TRB-MOB-05']
-      },
-      'TRB-PROC-01': {
-        code: 'TRB-PROC-01', layout: 'poliform', theme: 'light',
-        division: 'Caso de Estudio · Tiempo 01 / La Idea',
-        title: 'Anteproyecto & Materialidad',
-        story: 'Toda obra sólida empieza antes de la excavación. Definimos orientación solar, flujos diarios, presupuesto claro y muestras táctiles reales de madera, piedra y metal para validar cada decisión en mesa.',
-        waPhone: '50431777094', waLabel: 'Iniciar Anteproyecto con Jorge →',
-        specs: [
-          ['Etapa', '01 / Concepción'],
-          ['Entregables', 'Planos arquitectónicos y paleta material'],
-          ['Dirección', 'Arq. Jorge Zelaya & Crista Corrales'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'proceso-01-plano-render.jpg', cap: 'Desarrollo de planos y curaduría material previa a obra.' },
-          { src: 'proceso-02-obra-construccion.jpg', cap: 'Siguiente etapa: traslado exacto a obra gris.' },
-          { src: 'proceso-03-obra-terminada.jpg', cap: 'Resultado final entregado y habitado.' }
-        ],
-        related: ['TRB-PROC-02', 'TRB-PROC-03', 'TRB-ARQ-01']
-      },
-      'TRB-PROC-02': {
-        code: 'TRB-PROC-02', layout: 'poliform', theme: 'dark',
-        division: 'Caso de Estudio · Tiempo 02 / El Proceso',
-        title: 'Estructura, Hormigón y Muros',
-        story: 'Ejecución limpia en obra gris bajo dirección arquitectónica presencial, sincronizada con la fabricación paralela en el taller de ebanistería para asegurar plazos y tolerancias milimétricas.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Etapa', '02 / Obra Gris y Taller'],
-          ['Control', 'Supervisión técnica directa en sitio'],
-          ['Dirección', 'Arq. Jorge Zelaya'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'proceso-02-obra-construccion.jpg', cap: 'Levantamiento estructural y control de obra en sitio.' },
-          { src: 'proceso-03-obra-terminada.jpg', cap: 'Culminación con acabados e iluminación instalados.' }
-        ],
-        related: ['TRB-PROC-01', 'TRB-PROC-03', 'TRB-ARQ-09']
-      },
-      'TRB-PROC-03': {
-        code: 'TRB-PROC-03', layout: 'poliform', theme: 'light',
-        division: 'Caso de Estudio · Tiempo 03 / El Resultado',
-        title: 'Espacio Habitado & Luz',
-        story: 'Culminación llave en mano: montaje de carpintería fija, mobiliario de autor e iluminación final calibrada. El cliente recibe una obra terminada lista para vivirse desde el primer día.',
-        waPhone: '50431777094', waLabel: 'Hablar con Arq. Jorge Zelaya →',
-        specs: [
-          ['Etapa', '03 / Entrega Llave en Mano'],
-          ['Alcance', 'Obra terminada y mobiliario instalado'],
-          ['Dirección', 'Arq. Jorge Zelaya & Crista Corrales'],
-          ['Cobertura', 'Honduras · Cobertura Nacional']
-        ],
-        photos: [
-          { src: 'proceso-03-obra-terminada.jpg', cap: 'Entrega final lista para habitarse.' },
-          { src: 'proceso-01-plano-render.jpg', cap: 'Referencia del trazo inicial en anteproyecto.' }
-        ],
-        related: ['TRB-PROC-01', 'TRB-PROC-02', 'TRB-ARQ-05']
-      },
-      'TRB-MOB-01': {
-        code: 'TRB-MOB-01', layout: 'carlhansen', theme: 'light',
-        division: 'Tribu Mobiliario y Acabados · Corporativo',
-        title: 'Salón Corporativo de Autor',
-        story: 'Equipamiento integral para espacios ejecutivos que buscan sobriedad, ergonomía y presencia institucional mediante mobiliario fabricado a medida en madera noble y herrería fina.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Materialidad', 'Madera noble, herrería fina y tapicería'],
-          ['Alcance', 'Mobiliario corporativo integral'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'tribu-salon-corporativo.jpg', cap: 'Vista integral del salón corporativo y mobiliario a medida.' },
-          { src: 'tribu-cielo-laton.jpg', cap: 'Detalle de cielo arquitectónico con perfiles en latón.' },
-          { src: 'tribu-detalle-madera.jpg', cap: 'Curaduría de veta y acabado satinado de taller.' }
-        ],
-        related: ['TRB-MOB-03', 'TRB-MOB-08', 'TRB-MOB-02']
-      },
-      'TRB-MOB-02': {
-        code: 'TRB-MOB-02', layout: 'carlhansen', theme: 'light',
-        division: 'Tribu Mobiliario y Acabados · Interiorismo',
-        title: 'Sala de Listonados & Atmósfera',
-        story: 'Envolvente vertical en listonado de madera sólida cálida diseñada a la altura exacta del ambiente, acompañada de mobiliario bajo sereno y luz indirecta rasante que realza la veta.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Materialidad', 'Madera sólida listonada y acabados mates'],
-          ['Fabricación', 'A medida según dimensiones de muro'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'tribu-sala-listonados.jpg', cap: 'Muro listonado de piso a cielo y sala principal.' },
-          { src: 'credenza-listonada-espacio.jpg', cap: 'Mobiliario coordinado bajo el mismo ritmo vertical.' },
-          { src: 'tribu-biblioteca-estar.jpg', cap: 'Extensión de carpintería fija en área social.' }
-        ],
-        related: ['TRB-MOB-07', 'TRB-MOB-05', 'TRB-MOB-08']
-      },
-      'TRB-MOB-03': {
-        code: 'TRB-MOB-03', layout: 'carlhansen', theme: 'light', isCutoutHero: true,
-        division: 'Tribu Mobiliario · Colección Comedores',
-        title: 'Mesa Monolítica de Autor',
-        story: 'Pieza central de comedor esculpida en tablones seleccionados de madera sólida curada al horno. Cantos suavizados a mano y estructura interna oculta que combina ligereza visual con permanencia estructural.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Dimensiones', '280 × 110 × 76 cm (Personalizable)'],
-          ['Acabado', 'Aceite natural satinado a poro abierto'],
-          ['Fabricación', '4 a 5 semanas en taller propio']
-        ],
-        defaultVariant: 'guanacaste',
-        variants: {
-          guanacaste: {
-            label: 'Guanacaste Natural',
-            swatchImg: 'mesa-comedor-guanacaste-detalle.jpg',
-            photos: [
-              { src: 'mesa-comedor-guanacaste-desnudo.jpg', cap: 'Estudio al desnudo · Acabado Guanacaste Natural.' },
-              { src: 'mesa-comedor-guanacaste-detalle.jpg', cap: 'Detalle macro de veta continua y rebaje manual.' },
-              { src: 'mesa-comedor-guanacaste-espacio.jpg', cap: 'Pieza modelando en comedor residencial.' }
-            ]
-          },
-          nogal: {
-            label: 'Nogal Curado',
-            swatchImg: 'mesa-comedor-nogal-detalle.jpg',
-            photos: [
-              { src: 'mesa-comedor-nogal-desnudo.jpg', fb: 'mesa-comedor-nogal-espacio.jpg', cap: 'Estudio al desnudo · Acabado Nogal Curado.' },
-              { src: 'mesa-comedor-nogal-detalle.jpg', cap: 'Detalle macro de textura profunda en Nogal Curado.' },
-              { src: 'mesa-comedor-nogal-espacio.jpg', cap: 'Pieza modelando en ambiente sobrio y cálido.' }
-            ]
-          }
-        },
-        related: ['TRB-MOB-06', 'TRB-MOB-04', 'TRB-MOB-07']
-      },
-      'TRB-MOB-04': {
-        code: 'TRB-MOB-04', layout: 'carlhansen', theme: 'light', isCutoutHero: true,
-        division: 'Tribu Mobiliario · Colección Sillas & Butacas',
-        title: 'Butaca Escultórica Tribu',
-        story: 'Butaca de descanso trabajada en madera noble con ensambles limpios sin tornillería expuesta. Sus curvas torneadas a mano abrazan una tapicería honesta en materiales naturales.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Dimensiones', '74 × 78 × 76 cm'],
-          ['Materialidad', 'Madera sólida torneada y tapicería natural'],
-          ['Fabricación', '3 a 4 semanas en taller propio']
-        ],
-        photos: [
-          { src: 'butaca-autor-desnudo.jpg', cap: 'Estudio al desnudo · Proporción y silueta.' },
-          { src: 'butaca-autor-detalle.jpg', cap: 'Acercamiento al ensamble curvo de madera.' },
-          { src: 'butaca-autor-espacio.jpg', cap: 'Butaca instalada en rincón de estar.' }
-        ],
-        related: ['TRB-MOB-05', 'TRB-MOB-03', 'TRB-MOB-09']
-      },
-      'TRB-MOB-05': {
-        code: 'TRB-MOB-05', layout: 'carlhansen', theme: 'light',
-        division: 'Tribu Mobiliario · Estar & Bibliotecas',
-        title: 'Biblioteca de Estar',
-        story: 'Sistema de estantería arquitectónica en madera sólida concebido para vestir el muro completo con nichos proporcionados para libros, piezas escultóricas y convivencia diaria.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Materialidad', 'Madera noble sólida con acabado mate'],
-          ['Fabricación', '100 % a la medida del muro'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'tribu-biblioteca-estar.jpg', cap: 'Biblioteca principal integrada al estar.' },
-          { src: 'tribu-detalle-madera.jpg', cap: 'Selección de veta y uniones limpias de taller.' },
-          { src: 'tribu-sala-listonados.jpg', cap: 'Diálogo con revestimientos interiores de la misma línea.' }
-        ],
-        related: ['TRB-MOB-02', 'TRB-MOB-04', 'TRB-MOB-07']
-      },
-      'TRB-MOB-06': {
-        code: 'TRB-MOB-06', layout: 'carlhansen', theme: 'dark',
-        division: 'Tribu Mobiliario · Colección Comedores',
-        title: 'Mesa Nogal Curado',
-        story: 'Comedor de gran formato en madera oscura de tono profundo, pensado para presidir ambientes sobrios de luz cálida donde la textura natural de la madera es protagonista absoluta.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Dimensiones', '300 × 115 × 76 cm (A medida)'],
-          ['Materialidad', 'Nogal curado y acabado protector mate'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'mesa-comedor-nogal-espacio.jpg', cap: 'Comedor de gran formato en ambiente residencial.' },
-          { src: 'mesa-comedor-nogal-detalle.jpg', cap: 'Detalle táctil del acabado satinado oscuro.' }
-        ],
-        related: ['TRB-MOB-03', 'TRB-MOB-01', 'TRB-MOB-07']
-      },
-      'TRB-MOB-07': {
-        code: 'TRB-MOB-07', layout: 'carlhansen', theme: 'light', isCutoutHero: true,
-        division: 'Tribu Mobiliario · Colección Consolas',
-        title: 'Credenza Listonada',
-        story: 'Aparador de frente acanalado continuo donde cada puerta queda oculta en el ritmo vertical de la madera sólida, ofreciendo almacenamiento generoso con una lectura limpia de pieza escultórica.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Dimensiones', '220 × 48 × 80 cm (A medida)'],
-          ['Herrajes', 'Cierre suave oculto de alta precisión'],
-          ['Fabricación', '4 semanas en taller propio']
-        ],
-        photos: [
-          { src: 'credenza-listonada-desnudo.jpg', cap: 'Estudio al desnudo · Ritmo acanalado continuo.' },
-          { src: 'credenza-listonada-espacio.jpg', cap: 'Pieza instalada en recibidor residencial.' },
-          { src: 'tribu-detalle-madera.jpg', cap: 'Acabado fino en aristas y ensambles.' }
-        ],
-        related: ['TRB-MOB-02', 'TRB-MOB-03', 'TRB-MOB-08']
-      },
-      'TRB-MOB-08': {
-        code: 'TRB-MOB-08', layout: 'carlhansen', theme: 'light',
-        division: 'Tribu Mobiliario · Carpintería Arquitectónica',
-        title: 'Cielo Arquitectónico & Latón',
-        story: 'Plafón en madera noble trabajado a medida e intervenido con acentos finos de latón cepillado, diseñado para elevar la calidez acústica y luminosa de salas y espacios ejecutivos.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Materialidad', 'Madera noble y perfiles de latón'],
-          ['Alcance', 'Diseño, taller e instalación en obra'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'tribu-cielo-laton.jpg', cap: 'Detalle de cielo en madera con iluminación y acentos metálicos.' },
-          { src: 'tribu-salon-corporativo.jpg', cap: 'Integración con el ambiente completo.' }
-        ],
-        related: ['TRB-MOB-01', 'TRB-MOB-02', 'TRB-MOB-09']
-      },
-      'TRB-MOB-09': {
-        code: 'TRB-MOB-09', layout: 'carlhansen', theme: 'light',
-        division: 'Tribu Mobiliario · Oficio de Taller',
-        title: 'Ensamble & Veta de Taller',
-        story: 'Cada tabla se selecciona buscando continuidad natural de la fibra, se cepilla y sella a mano para conservar la calidez orgánica de la madera al tacto diario.',
-        waPhone: '50433349767', waLabel: 'Cotizar con Crista Corrales →',
-        specs: [
-          ['Dirección Técnica', 'Crista Corrales'],
-          ['Materialidad', 'Maderas nobles curadas en taller'],
-          ['Técnica', 'Ensamble artesanal y sellado de poro abierto'],
-          ['Cobertura', 'Toda Honduras']
-        ],
-        photos: [
-          { src: 'tribu-detalle-madera.jpg', cap: 'Textura natural y continuidad de veta en madera sólida.' },
-          { src: 'butaca-autor-detalle.jpg', cap: 'Aplicación del oficio en encuentros curvos.' }
-        ],
-        related: ['TRB-MOB-04', 'TRB-MOB-07', 'TRB-MOB-05']
-      }
-    };
-
-    const RUNWAY_PLATES = [
-      { src: 'arq-galeria-piedra.jpg', title: 'Galería en Piedra', div: 'Arq. Tribu', shape: 'is-portrait', id: 'TRB-ARQ-03' },
-      { src: 'tribu-cielo-laton.jpg', title: 'Cielo & Latón', div: 'Mobiliario', shape: 'is-square', id: 'TRB-MOB-08' },
-      { src: 'arq-cocina-jardin.jpg', title: 'Cocina al Jardín', div: 'Arq. Tribu', shape: 'is-wide', id: 'TRB-ARQ-04' },
-      { src: 'tribu-biblioteca-estar.jpg', title: 'Biblioteca de Estar', div: 'Mobiliario', shape: 'is-portrait', id: 'TRB-MOB-05' },
-      { src: 'casa-doble-altura-escalera.jpg', title: 'Escalera Escultórica', div: 'Arq. Tribu', shape: 'is-square', id: 'TRB-ARQ-06' },
-      { src: 'tribu-detalle-madera.jpg', title: 'Ensamble & Veta', div: 'Mobiliario', shape: 'is-portrait', id: 'TRB-MOB-09' },
-      { src: 'residencia-jardin-interior.jpg', title: 'Estar al Jardín', div: 'Arq. Tribu', shape: 'is-wide', id: 'TRB-ARQ-10' },
-      { src: 'tribu-sala-listonados.jpg', title: 'Sala de Listonados', div: 'Mobiliario', shape: 'is-square', id: 'TRB-MOB-02' }
-    ];
-
-    /* Barrido extra para cualquier imagen que hubiera fallado antes de terminar el parsing */
-    function checkBrokenImages(scope = document) {
-      scope.querySelectorAll('img').forEach(img => {
-        if (img.complete && img.naturalWidth === 0 && window.__retryImage) {
-          window.__retryImage(img);
-        }
-      });
-    }
-
-    function initVideos() {
-      document.querySelectorAll('video').forEach(v => {
-        v.muted = true;
-        v.defaultMuted = true;
-        v.playsInline = true;
-        const show = () => { if (v.videoWidth > 0) v.classList.add('is-ready'); };
-        v.addEventListener('loadeddata', () => { show(); v.play().catch(() => {}); });
-        v.addEventListener('playing', show);
-        v.play().then(show).catch(() => {});
-      });
-    }
-
-    window.addEventListener('load', () => {
-      checkBrokenImages();
-      setTimeout(() => document.getElementById('preloader').classList.add('is-hidden'), 850);
-    });
-
-    const siteHeader = document.getElementById('siteHeader');
+    // 1. Barra de navegación dinámica al hacer scroll
+    const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      siteHeader.classList.toggle('is-scrolled', y > 48);
-
-      if (window.innerWidth > 980) {
-        document.querySelectorAll('[data-parallax]').forEach(el => {
-          const rect = el.getBoundingClientRect();
-          const offset = (rect.top - window.innerHeight * 0.5) * parseFloat(el.dataset.parallax);
-          el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-        });
-      }
-    }, { passive: true });
-
-    let revealObs;
-    function observeReveals() {
-      if (revealObs) revealObs.disconnect();
-      revealObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view');
-            revealObs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
-
-      document.querySelectorAll('.view-panel.is-active .reveal').forEach(el => {
-        el.classList.remove('in-view');
-        revealObs.observe(el);
-      });
-    }
-
-    document.getElementById('mobileToggle').addEventListener('click', () => {
-      const activeNav = document.body.classList.contains('in-catalog')
-        ? document.getElementById('navCatalogo')
-        : document.getElementById('navFirma');
-      activeNav.classList.toggle('is-mobile-open');
-    });
-
-    function navigateView(view, sectionId, label) {
-      document.getElementById('navFirma').classList.remove('is-mobile-open');
-      document.getElementById('navCatalogo').classList.remove('is-mobile-open');
-
-      const veil = document.getElementById('routeVeil');
-      document.getElementById('routeLabel').textContent = label || 'Tribu · Honduras';
-      veil.classList.add('is-active');
-
-      setTimeout(() => {
-        const isCat = view === 'catalogo';
-        document.body.classList.toggle('in-catalog', isCat);
-        document.getElementById('brandSub').textContent = isCat ? 'Obra & Materia' : 'Arquitectura & Mobiliario';
-        document.getElementById('view-firma').classList.toggle('is-active', !isCat);
-        document.getElementById('view-catalogo').classList.toggle('is-active', isCat);
-
-        if (isCat) {
-          document.querySelectorAll('.cat-division-block').forEach(b => b.classList.remove('is-hidden'));
-          document.querySelectorAll('.cat-tab').forEach((t, i) => t.classList.toggle('is-active', i === 0));
-        }
-
-        if (sectionId) {
-          const target = document.getElementById(sectionId);
-          if (target) {
-            const top = target.getBoundingClientRect().top + window.scrollY - 72;
-            window.scrollTo({ top, behavior: 'instant' });
-          }
-        } else {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-
-        observeReveals();
-        initVideos();
-        checkBrokenImages();
-
-        setTimeout(() => veil.classList.remove('is-active'), 260);
-      }, 420);
-    }
-
-    function goFirma(id) {
-      document.getElementById('navFirma').classList.remove('is-mobile-open');
-      if (document.getElementById('view-firma').classList.contains('is-active')) {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
       } else {
-        navigateView('firma', id, 'Tribu · Honduras');
-      }
-    }
-
-    function setWhisper(id, show) {
-      const img = document.getElementById(id);
-      if (img) img.classList.toggle('is-visible', show);
-    }
-
-    /* ========================================================================
-       PASARELA INFINITA ARRASTRABLE — CLIC CORREGIDO (SIN CONFLICTO DE POINTERCAPTURE)
-       ======================================================================== */
-    function initRunway() {
-      const viewport = document.getElementById('runwayViewport');
-      const track = document.getElementById('runwayTrack');
-      const doubled = [...RUNWAY_PLATES, ...RUNWAY_PLATES];
-
-      track.innerHTML = doubled.map(p => `
-        <article class="runway-plate ${p.shape}" data-open-id="${p.id}">
-          <div class="plate-img-wrap">
-            <img src="${p.src}" alt="${p.title}" draggable="false" />
-            <span class="work-hover-cue">Ver Ficha Técnica →</span>
-          </div>
-          <div class="plate-foot">
-            <h4>${p.title}</h4>
-            <span class="plate-div">${p.div}</span>
-          </div>
-        </article>
-      `).join('');
-
-      let offset = 0;
-      let velocity = 0;
-      let isHover = false;
-      let isDown = false;
-      let lastX = 0;
-      let dragDist = 0;
-      let pressedCard = null;
-      const baseSpeed = 0.58;
-
-      function getLoopWidth() { return track.scrollWidth / 2; }
-
-      function tick() {
-        const loopW = getLoopWidth();
-        if (loopW > 0) {
-          if (!isDown) {
-            if (Math.abs(velocity) > 0.05) {
-              offset += velocity;
-              velocity *= 0.93;
-            } else if (!isHover) {
-              offset -= baseSpeed;
-            }
-          }
-          if (offset <= -loopW) offset += loopW;
-          if (offset > 0) offset -= loopW;
-          track.style.transform = `translate3d(${offset}px, 0, 0)`;
-        }
-        requestAnimationFrame(tick);
-      }
-
-      viewport.addEventListener('mouseenter', () => { isHover = true; });
-      viewport.addEventListener('mouseleave', () => {
-        isHover = false;
-        isDown = false;
-        pressedCard = null;
-        viewport.classList.remove('is-dragging');
-      });
-
-      viewport.addEventListener('pointerdown', e => {
-        isDown = true;
-        lastX = e.clientX;
-        dragDist = 0;
-        velocity = 0;
-        // Guardar la tarjeta ANTES de setPointerCapture (que redirige e.target al viewport)
-        pressedCard = e.target.closest('.runway-plate');
-        viewport.classList.add('is-dragging');
-        if (viewport.setPointerCapture) {
-          try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
-        }
-      });
-
-      viewport.addEventListener('pointermove', e => {
-        if (!isDown) return;
-        const dx = e.clientX - lastX;
-        lastX = e.clientX;
-        dragDist += Math.abs(dx);
-        offset += dx;
-        velocity = dx * 0.72;
-      });
-
-      viewport.addEventListener('pointerup', e => {
-        if (!isDown) return;
-        isDown = false;
-        viewport.classList.remove('is-dragging');
-        if (viewport.releasePointerCapture) {
-          try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
-        }
-        const targetCard = pressedCard || e.target.closest('.runway-plate');
-        pressedCard = null;
-        if (dragDist < 10 && targetCard && targetCard.dataset.openId) {
-          openDossier(targetCard.dataset.openId);
-        }
-      });
-
-      viewport.addEventListener('pointercancel', () => {
-        isDown = false;
-        pressedCard = null;
-        viewport.classList.remove('is-dragging');
-      });
-
-      requestAnimationFrame(tick);
-    }
-
-    function filterDivision(mode, btn) {
-      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      document.querySelectorAll('.cat-division-block').forEach(b => {
-        const show = mode === 'all' || b.dataset.div === mode;
-        b.classList.toggle('is-hidden', !show);
-      });
-      observeReveals();
-    }
-
-    function filterCollection(col, btn) {
-      document.querySelectorAll('.col-chip').forEach(c => c.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      document.querySelectorAll('.col-group').forEach(g => {
-        const show = col === 'all' || g.dataset.col === col;
-        g.classList.toggle('is-hidden', !show);
-      });
-    }
-
-    function openDossier(id) {
-      const item = DOSSIERS[id];
-      if (!item) return;
-
-      const modal = document.getElementById('dossierModal');
-      const body = document.getElementById('dossierBody');
-
-      modal.classList.remove('theme-light', 'theme-dark');
-      modal.classList.add(item.theme === 'dark' ? 'theme-dark' : 'theme-light');
-      body.classList.toggle('is-furniture', item.layout === 'carlhansen');
-
-      document.getElementById('dCode').textContent = item.code;
-      document.getElementById('dDiv').textContent = item.division;
-      document.getElementById('dTitle').textContent = item.title;
-      document.getElementById('dStory').textContent = item.story;
-
-      document.getElementById('dSpecs').innerHTML = item.specs.map(([k, v]) => `
-        <div>
-          <span class="spec-item-k">${k}</span>
-          <span class="spec-item-v">${v}</span>
-        </div>
-      `).join('');
-
-      const swBox = document.getElementById('dSwatchesBox');
-      const swGrid = document.getElementById('dSwatchesGrid');
-
-      if (item.variants) {
-        swBox.style.display = 'block';
-        const defKey = item.defaultVariant;
-        document.getElementById('dActiveFinish').textContent = item.variants[defKey].label;
-        swGrid.innerHTML = Object.keys(item.variants).map(k => {
-          const v = item.variants[k];
-          return `
-            <button type="button" class="swatch-tile ${k === defKey ? 'is-active' : ''}" onclick="selectDossierVariant('${id}', '${k}', this)">
-              <span class="swatch-img-box"><img src="${v.swatchImg}" alt="${v.label}" /></span>
-              <span class="swatch-name">${v.label}</span>
-            </button>
-          `;
-        }).join('');
-        renderDossierPhotos(item.variants[defKey].photos, item.isCutoutHero);
-        updateDossierCta(item, item.variants[defKey].label);
-      } else {
-        swBox.style.display = 'none';
-        renderDossierPhotos(item.photos, item.isCutoutHero);
-        updateDossierCta(item, null);
-      }
-
-      const relGrid = document.getElementById('dRelatedGrid');
-      const relIds = item.related || [];
-      relGrid.innerHTML = relIds.map(rid => {
-        const r = DOSSIERS[rid];
-        if (!r) return '';
-        const cover = r.variants ? r.variants[r.defaultVariant].photos[0].src : r.photos[0].src;
-        return `
-          <article class="rel-card" onclick="openDossier('${rid}')">
-            <img src="${cover}" alt="${r.title}" loading="lazy" />
-            <span class="mono-kicker" style="color: var(--d-gold); margin-bottom: 0.25rem;">${r.code}</span>
-            <h4>${r.title}</h4>
-          </article>
-        `;
-      }).join('');
-
-      modal.scrollTop = 0;
-      modal.classList.add('is-open');
-      document.body.classList.add('modal-open');
-    }
-
-    function selectDossierVariant(id, key, btn) {
-      const item = DOSSIERS[id];
-      if (!item || !item.variants[key]) return;
-      document.querySelectorAll('.swatch-tile').forEach(t => t.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const v = item.variants[key];
-      document.getElementById('dActiveFinish').textContent = v.label;
-      renderDossierPhotos(v.photos, item.isCutoutHero);
-      updateDossierCta(item, v.label);
-    }
-
-    function renderDossierPhotos(photos, isCutoutHero) {
-      const gallery = document.getElementById('dGallery');
-      if (!photos || !photos.length) { gallery.innerHTML = ''; return; }
-
-      const first = photos[0];
-      const rest = photos.slice(1);
-
-      let html = `
-        <div>
-          <div class="d-photo-hero ${isCutoutHero ? 'is-cutout' : ''}" onclick="openZoom(this.querySelector('img'))">
-            <img src="${first.src}" ${first.fb ? `data-fallback="${first.fb}"` : ''} alt="${first.cap}" />
-          </div>
-          <p class="d-photo-cap">${first.cap}</p>
-        </div>
-      `;
-
-      if (rest.length === 1) {
-        html += `
-          <div>
-            <div class="d-photo-hero" onclick="openZoom(this.querySelector('img'))">
-              <img src="${rest[0].src}" ${rest[0].fb ? `data-fallback="${rest[0].fb}"` : ''} alt="${rest[0].cap}" />
-            </div>
-            <p class="d-photo-cap">${rest[0].cap}</p>
-          </div>
-        `;
-      } else if (rest.length >= 2) {
-        html += `<div class="d-photo-pair">` + rest.map(p => `
-          <div>
-            <div class="d-photo-sub" onclick="openZoom(this.querySelector('img'))">
-              <img src="${p.src}" ${p.fb ? `data-fallback="${p.fb}"` : ''} alt="${p.cap}" />
-            </div>
-            <p class="d-photo-cap">${p.cap}</p>
-          </div>
-        `).join('') + `</div>`;
-      }
-
-      gallery.innerHTML = html;
-    }
-
-    function updateDossierCta(item, finishLabel) {
-      const cta = document.getElementById('dCta');
-      cta.textContent = item.waLabel;
-      const suffix = finishLabel ? ` en acabado ${finishLabel}` : '';
-      const text = `Hola, me interesa recibir más información sobre ${item.title} (${item.code})${suffix} de Tribu.`;
-      cta.href = `https://wa.me/${item.waPhone}?text=${encodeURIComponent(text)}`;
-    }
-
-    function closeDossier() {
-      document.getElementById('dossierModal').classList.remove('is-open');
-      document.body.classList.remove('modal-open');
-    }
-
-    function openZoom(imgEl) {
-      if (!imgEl) return;
-      document.getElementById('zoomImg').src = imgEl.currentSrc || imgEl.src;
-      document.getElementById('zoomBox').classList.add('is-open');
-    }
-
-    function closeZoom() {
-      document.getElementById('zoomBox').classList.remove('is-open');
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        if (document.getElementById('zoomBox').classList.contains('is-open')) closeZoom();
-        else if (document.getElementById('dossierModal').classList.contains('is-open')) closeDossier();
+        navbar.classList.remove('scrolled');
       }
     });
 
-    initRunway();
-    observeReveals();
-    initVideos();
-    checkBrokenImages();
+    // 2. Menú móvil desplegable
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // 3. Transiciones suaves al aparecer cada sección en pantalla
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 4. Filtro interactivo entre Arquitectura y Mobiliario
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        workCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. Modal Lightbox para ver detalles de cada obra
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxDiv = document.getElementById('lightboxDiv');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    workCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxDiv.textContent = card.getAttribute('data-div');
+        lightboxTitle.textContent = card.getAttribute('data-title');
+        lightboxDesc.textContent = card.getAttribute('data-desc');
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+    });
   </script>
 </body>
 </html>
